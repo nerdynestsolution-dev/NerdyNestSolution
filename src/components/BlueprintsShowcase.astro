@@ -1,0 +1,382 @@
+---
+import blueprints from '../data/blueprints.json';
+
+const initial = blueprints[0];
+---
+
+<section id="blueprints" class="bg-light-canvas text-on-light-canvas py-16 md:py-20 border-b border-light-border">
+  <div class="max-w-7xl mx-auto px-6 flex flex-col gap-10">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+      <div class="flex flex-col gap-2 max-w-2xl">
+        <span class="font-mono text-mono-badge text-primary uppercase">Industry Templates</span>
+        <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-light-canvas text-balance">
+          Live Industry Blueprints — Built for Speed &amp; Conversion
+        </h2>
+        <p class="font-body text-body-md text-light-muted">
+          Inspect our pre-engineered local business architectures. Switch between industry templates and preview Desktop or Mobile conversion layouts.
+        </p>
+      </div>
+
+      <!-- Device View Toggle -->
+      <div class="inline-flex self-start gap-1 p-1 rounded bg-slate-dark border border-dark-border" role="group" aria-label="Preview device toggle">
+        <button
+          type="button"
+          id="btn-device-desktop"
+          aria-pressed="true"
+          class="inline-flex items-center gap-2 px-3.5 py-2 rounded-sm bg-primary text-on-primary transition-colors duration-150 ease-out cursor-pointer"
+        >
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+            <line x1="8" y1="21" x2="16" y2="21"></line>
+            <line x1="12" y1="17" x2="12" y2="21"></line>
+          </svg>
+          <span class="font-label text-label-sm">Desktop View</span>
+        </button>
+        <button
+          type="button"
+          id="btn-device-mobile"
+          aria-pressed="false"
+          class="inline-flex items-center gap-2 px-3.5 py-2 rounded-sm text-dark-muted hover:text-on-slate-dark transition-colors duration-150 ease-out cursor-pointer"
+        >
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
+            <line x1="12" y1="18" x2="12.01" y2="18"></line>
+          </svg>
+          <span class="font-label text-label-sm">Mobile View</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 6 Industry Blueprint Tabs -->
+    <div class="flex flex-col gap-6">
+      <div role="tablist" aria-label="Industry Blueprints" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 p-1.5 rounded-md bg-light-surface border border-light-border">
+        {blueprints.map((bp, idx) => (
+          <button
+            type="button"
+            role="tab"
+            id={`bp-tab-${idx}`}
+            data-blueprint-idx={idx}
+            aria-selected={idx === 0 ? 'true' : 'false'}
+            class:list={[
+              'px-3 py-2.5 rounded text-left transition-colors duration-150 ease-out cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary',
+              idx === 0
+                ? 'bg-primary text-on-primary'
+                : 'text-light-muted hover:bg-light-canvas hover:text-on-light-surface',
+            ]}
+          >
+            <span class="font-label text-label-sm block leading-snug">{bp.shortTitle}</span>
+          </button>
+        ))}
+      </div>
+
+      <!-- Interactive Device Frame + Details -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+        <!-- Preview Stage -->
+        <div class="lg:col-span-8 bg-obsidian border border-dark-border rounded-lg p-4 md:p-6 flex flex-col justify-center items-center min-h-[420px]">
+          <div id="blueprint-frame" class="w-full bg-light-surface border border-dark-border rounded-md overflow-hidden transition-all duration-200 ease-out">
+            <!-- Mobile Notch Bar (hidden in Desktop View) -->
+            <div id="bp-mobile-notch" class="hidden bg-obsidian px-4 py-1.5 items-center justify-between border-b border-dark-border">
+              <span class="font-mono text-[11px] text-dark-muted">9:41</span>
+              <span class="w-16 h-3 rounded-full bg-slate-elevated border border-dark-border"></span>
+              <span class="font-mono text-[11px] text-emerald-roi">5G</span>
+            </div>
+
+            <!-- Browser Chrome Bar -->
+            <div class="bg-slate-dark px-4 py-2.5 flex items-center justify-between gap-3 border-b border-dark-border">
+              <div class="flex items-center gap-1.5 shrink-0" aria-hidden="true">
+                <span class="w-2.5 h-2.5 rounded-full bg-error"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-primary"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-roi"></span>
+              </div>
+              <a
+                id="bp-url"
+                href={initial.previewUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="px-3 py-1 rounded bg-obsidian text-dark-muted hover:text-on-obsidian font-mono text-mono-badge truncate max-w-full transition-colors"
+                title="Editable placeholder preview URL in src/data/blueprints.json"
+              >
+                {initial.previewUrl}
+              </a>
+              <span id="bp-load" class="font-mono text-mono-badge text-emerald-roi tabular-nums shrink-0">
+                {initial.lcp}
+              </span>
+            </div>
+
+            <!-- Simulated Live Site Content -->
+            <div class="p-6 md:p-8 bg-light-surface text-on-light-surface flex flex-col gap-6">
+              <div class="flex flex-wrap items-center justify-between gap-4 border-b border-light-border pb-4">
+                <div class="flex flex-col">
+                  <span id="bp-brand" class="font-headline text-title-lg text-on-light-surface">{initial.demoBrand}</span>
+                  <span id="bp-subbrand" class="font-body text-body-sm text-light-muted">{initial.demoTagline}</span>
+                </div>
+                <span id="bp-cta-preview" class="px-4 py-2 rounded bg-primary-container text-on-primary-container font-label text-label-sm">
+                  {initial.ctaLabel}
+                </span>
+              </div>
+
+              <div id="bp-preview-grid" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="md:col-span-2 bg-obsidian text-on-obsidian rounded-md p-5 flex flex-col justify-between gap-4">
+                  <span id="bp-hero-tag" class="font-mono text-mono-badge text-emerald-roi">{initial.heroTag}</span>
+                  <h3 id="bp-hero-title" class="font-headline text-headline-md text-on-obsidian">
+                    {initial.heroTitle}
+                  </h3>
+                  <div class="flex flex-wrap gap-2">
+                    <span id="bp-pill-1" class="px-2.5 py-1 rounded bg-slate-dark text-on-slate-dark font-mono text-mono-badge">
+                      {initial.pills[0]}
+                    </span>
+                    <span id="bp-pill-2" class="px-2.5 py-1 rounded bg-slate-dark text-on-slate-dark font-mono text-mono-badge">
+                      {initial.pills[1]}
+                    </span>
+                  </div>
+                </div>
+
+                <div class="bg-light-canvas border border-light-border rounded-md p-4 flex flex-col justify-between gap-3">
+                  <span class="font-label text-label-sm text-light-muted">Live Conversion Module</span>
+                  <div id="bp-widget-title" class="font-headline text-title-md text-on-light-surface">
+                    {initial.widgetTitle}
+                  </div>
+                  <p id="bp-widget-copy" class="font-body text-body-sm text-light-muted">
+                    {initial.widgetCopy}
+                  </p>
+                  <span id="bp-widget-badge" class="font-mono text-mono-badge text-emerald-text">
+                    {initial.widgetBadge}
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Sticky Mobile Action Bar (shown in Mobile View) -->
+            <div id="bp-mobile-sticky" class="hidden bg-primary text-on-primary px-4 py-2.5 items-center justify-between">
+              <span id="bp-mobile-sticky-text" class="font-label text-label-sm">{initial.mobileStickyCta}</span>
+              <span class="font-mono text-mono-badge bg-obsidian/30 px-2 py-0.5 rounded">TAP</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Blueprint Telemetry & Features Card -->
+        <div class="lg:col-span-4 bg-light-surface border border-light-border rounded-lg p-6 flex flex-col justify-between gap-6">
+          <div class="flex flex-col gap-4">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <span id="bp-category-badge" class="px-3 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">
+                {initial.category}
+              </span>
+              <span id="bp-speed-badge" class="px-3 py-1 rounded-full bg-emerald-container text-on-emerald-container font-mono text-mono-badge tabular-nums">
+                {initial.speedScore}
+              </span>
+            </div>
+
+            <h3 id="bp-detail-title" class="font-headline text-headline-md text-on-light-surface">
+              {initial.title}
+            </h3>
+            <p id="bp-detail-desc" class="font-body text-body-md text-light-muted">
+              {initial.description}
+            </p>
+
+            <div class="pt-3 border-t border-light-border flex flex-col gap-3">
+              <span class="font-label text-label-sm text-on-light-surface uppercase">Included Blueprint Features</span>
+              <ul id="bp-features-list" class="flex flex-col gap-2.5">
+                {initial.features.map((feature) => (
+                  <li class="flex items-start gap-2.5 font-body text-body-sm text-light-muted">
+                    <svg class="w-4 h-4 text-emerald-text shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                      <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                    </svg>
+                    <span>{feature}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-2.5">
+            <button
+              type="button"
+              id="btn-request-blueprint"
+              class="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded bg-primary text-on-primary hover:bg-primary-hover transition-colors duration-150 ease-out cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            >
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"></path>
+                <path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"></path>
+                <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"></path>
+                <path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"></path>
+              </svg>
+              <span class="font-label text-label-lg">Request This Build</span>
+            </button>
+            <p class="font-mono text-mono-badge text-light-muted text-center">
+              Preview URL editable in <code class="text-on-light-surface">src/data/blueprints.json</code>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="application/json" id="blueprints-data" set:html={JSON.stringify(blueprints)} />
+</section>
+
+<script>
+  interface Blueprint {
+    id: string;
+    number: string;
+    shortTitle: string;
+    title: string;
+    category: string;
+    speedScore: string;
+    lcp: string;
+    previewUrl: string;
+    demoBrand: string;
+    demoTagline: string;
+    ctaLabel: string;
+    heroTag: string;
+    heroTitle: string;
+    pills: string[];
+    widgetTitle: string;
+    widgetCopy: string;
+    widgetBadge: string;
+    mobileStickyCta: string;
+    description: string;
+    features: string[];
+  }
+
+  const dataEl = document.getElementById('blueprints-data');
+  if (dataEl?.textContent) {
+    const blueprints: Blueprint[] = JSON.parse(dataEl.textContent);
+    let currentIdx = 0;
+
+    const tabs = document.querySelectorAll<HTMLButtonElement>('[data-blueprint-idx]');
+    const frameEl = document.getElementById('blueprint-frame');
+    const previewGridEl = document.getElementById('bp-preview-grid');
+    const mobileNotchEl = document.getElementById('bp-mobile-notch');
+    const mobileStickyEl = document.getElementById('bp-mobile-sticky');
+    const mobileStickyTextEl = document.getElementById('bp-mobile-sticky-text');
+    const btnDesktop = document.getElementById('btn-device-desktop');
+    const btnMobile = document.getElementById('btn-device-mobile');
+    const btnRequestBuild = document.getElementById('btn-request-blueprint');
+
+    const createCheckItem = (text: string) => {
+      const li = document.createElement('li');
+      li.className = 'flex items-start gap-2.5 font-body text-body-sm text-light-muted';
+
+      const svgNS = 'http://www.w3.org/2000/svg';
+      const svg = document.createElementNS(svgNS, 'svg');
+      svg.setAttribute('class', 'w-4 h-4 text-emerald-text shrink-0 mt-0.5');
+      svg.setAttribute('viewBox', '0 0 24 24');
+      svg.setAttribute('fill', 'none');
+      svg.setAttribute('stroke', 'currentColor');
+      svg.setAttribute('stroke-width', '2.2');
+      svg.setAttribute('stroke-linecap', 'round');
+      svg.setAttribute('stroke-linejoin', 'round');
+      svg.setAttribute('aria-hidden', 'true');
+
+      const path = document.createElementNS(svgNS, 'path');
+      path.setAttribute('d', 'M22 11.08V12a10 10 0 1 1-5.93-9.14');
+      const poly = document.createElementNS(svgNS, 'polyline');
+      poly.setAttribute('points', '22 4 12 14.01 9 11.01');
+      svg.append(path, poly);
+
+      const span = document.createElement('span');
+      span.textContent = text;
+
+      li.append(svg, span);
+      return li;
+    };
+
+    const selectBlueprint = (idx: number) => {
+      const bp = blueprints[idx];
+      if (!bp) return;
+      currentIdx = idx;
+
+      tabs.forEach((tab, i) => {
+        const active = i === idx;
+        tab.setAttribute('aria-selected', String(active));
+        tab.className = active
+          ? 'px-3 py-2.5 rounded bg-primary text-on-primary text-left transition-colors duration-150 ease-out cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary'
+          : 'px-3 py-2.5 rounded text-light-muted hover:bg-light-canvas hover:text-on-light-surface text-left transition-colors duration-150 ease-out cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary';
+      });
+
+      const urlEl = document.getElementById('bp-url') as HTMLAnchorElement | null;
+      if (urlEl) {
+        urlEl.textContent = bp.previewUrl;
+        urlEl.href = bp.previewUrl;
+      }
+
+      const setText = (id: string, val: string) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = val;
+      };
+
+      setText('bp-load', bp.lcp);
+      setText('bp-brand', bp.demoBrand);
+      setText('bp-subbrand', bp.demoTagline);
+      setText('bp-cta-preview', bp.ctaLabel);
+      setText('bp-hero-tag', bp.heroTag);
+      setText('bp-hero-title', bp.heroTitle);
+      setText('bp-pill-1', bp.pills[0] ?? '');
+      setText('bp-pill-2', bp.pills[1] ?? '');
+      setText('bp-widget-title', bp.widgetTitle);
+      setText('bp-widget-copy', bp.widgetCopy);
+      setText('bp-widget-badge', bp.widgetBadge);
+      setText('bp-category-badge', bp.category);
+      setText('bp-speed-badge', bp.speedScore);
+      setText('bp-detail-title', bp.title);
+      setText('bp-detail-desc', bp.description);
+      if (mobileStickyTextEl) mobileStickyTextEl.textContent = bp.mobileStickyCta;
+
+      const listEl = document.getElementById('bp-features-list');
+      if (listEl) {
+        listEl.replaceChildren(...bp.features.map(createCheckItem));
+      }
+    };
+
+    const setDeviceMode = (mode: 'desktop' | 'mobile') => {
+      if (!frameEl || !previewGridEl || !btnDesktop || !btnMobile || !mobileNotchEl || !mobileStickyEl) return;
+
+      const isMobile = mode === 'mobile';
+      frameEl.classList.toggle('w-full', !isMobile);
+      frameEl.classList.toggle('max-w-[360px]', isMobile);
+      frameEl.classList.toggle('mx-auto', isMobile);
+      previewGridEl.classList.toggle('md:grid-cols-3', !isMobile);
+
+      mobileNotchEl.classList.toggle('hidden', !isMobile);
+      mobileNotchEl.classList.toggle('flex', isMobile);
+      mobileStickyEl.classList.toggle('hidden', !isMobile);
+      mobileStickyEl.classList.toggle('flex', isMobile);
+
+      btnDesktop.setAttribute('aria-pressed', String(!isMobile));
+      btnMobile.setAttribute('aria-pressed', String(isMobile));
+
+      const activeCls = 'inline-flex items-center gap-2 px-3.5 py-2 rounded-sm bg-primary text-on-primary transition-colors duration-150 ease-out cursor-pointer';
+      const idleCls = 'inline-flex items-center gap-2 px-3.5 py-2 rounded-sm text-dark-muted hover:text-on-slate-dark transition-colors duration-150 ease-out cursor-pointer';
+
+      btnDesktop.className = isMobile ? idleCls : activeCls;
+      btnMobile.className = isMobile ? activeCls : idleCls;
+    };
+
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const idx = Number(tab.dataset.blueprintIdx ?? 0);
+        selectBlueprint(idx);
+      });
+    });
+
+    btnDesktop?.addEventListener('click', () => setDeviceMode('desktop'));
+    btnMobile?.addEventListener('click', () => setDeviceMode('mobile'));
+
+    btnRequestBuild?.addEventListener('click', () => {
+      const bp = blueprints[currentIdx];
+      const notesInput = document.getElementById('audit-notes') as HTMLTextAreaElement | null;
+      const websiteCheckbox = document.querySelector<HTMLInputElement>('input[name="primaryGoal"][value="New Website / Redesign"]');
+      if (websiteCheckbox) websiteCheckbox.checked = true;
+      if (notesInput && bp) {
+        const prefix = `Interested in: ${bp.title}`;
+        if (!notesInput.value.includes(prefix)) {
+          notesInput.value = notesInput.value.trim()
+            ? `${prefix}\n${notesInput.value.trim()}`
+            : `${prefix} — Please customize this blueprint for my business.`;
+        }
+      }
+      document.getElementById('audit')?.scrollIntoView({ behavior: 'smooth' });
+    });
+  }
+</script>

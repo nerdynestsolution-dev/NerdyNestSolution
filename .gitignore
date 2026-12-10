@@ -1,0 +1,16 @@
+# Stitch reference & internal workspace directories
+/stitch-reference/
+.agents/
+.gemini/
+
+# Dependencies & build output
+node_modules/
+dist/
+.astro/
+
+# Environment & OS files
+.env
+.env.*
+*.log
+.DS_Store
+Thumbs.db

@@ -1,0 +1,149 @@
+@import "tailwindcss";
+
+@theme {
+  /* Stitch Color Tokens */
+  --color-primary: #4F46E5;
+  --color-on-primary: #FFFFFF;
+  --color-primary-hover: #4338CA;
+  --color-primary-container: #E2DFFF;
+  --color-on-primary-container: #0F0069;
+
+  --color-emerald-roi: #10B981;
+  --color-on-emerald-roi: #002113;
+  --color-emerald-text: #006C49;
+  --color-emerald-container: #BEFFDB;
+  --color-on-emerald-container: #002113;
+
+  --color-obsidian: #0B0F19;
+  --color-on-obsidian: #F8FAFC;
+  --color-slate-dark: #111827;
+  --color-on-slate-dark: #F8FAFC;
+  --color-slate-elevated: #1E293B;
+  --color-on-slate-elevated: #E2E8F0;
+  --color-dark-muted: #C0C6DB;
+  --color-dark-border: #293040;
+
+  --color-light-canvas: #F8FAFC;
+  --color-on-light-canvas: #0B0F19;
+  --color-light-surface: #FFFFFF;
+  --color-on-light-surface: #0B0F19;
+  --color-light-muted: #404758;
+  --color-light-border: #DCE2F7;
+
+  --color-error: #BA1A1A;
+  --color-on-error: #FFFFFF;
+
+  /* Font Families */
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-headline: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-title: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-label: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Typography Scale */
+  --text-display-xl: 3.25rem;
+  --text-display-xl--line-height: 3.75rem;
+  --text-display-xl--letter-spacing: -1.2px;
+  --text-display-xl--font-weight: 800;
+
+  --text-display-xl-mobile: 2rem;
+  --text-display-xl-mobile--line-height: 2.375rem;
+  --text-display-xl-mobile--letter-spacing: -0.6px;
+  --text-display-xl-mobile--font-weight: 800;
+
+  --text-headline-lg: 2.25rem;
+  --text-headline-lg--line-height: 2.75rem;
+  --text-headline-lg--letter-spacing: -0.7px;
+  --text-headline-lg--font-weight: 700;
+
+  --text-headline-lg-mobile: 1.75rem;
+  --text-headline-lg-mobile--line-height: 2.125rem;
+  --text-headline-lg-mobile--letter-spacing: -0.4px;
+  --text-headline-lg-mobile--font-weight: 700;
+
+  --text-headline-md: 1.5rem;
+  --text-headline-md--line-height: 2rem;
+  --text-headline-md--letter-spacing: -0.3px;
+  --text-headline-md--font-weight: 700;
+
+  --text-title-lg: 1.25rem;
+  --text-title-lg--line-height: 1.75rem;
+  --text-title-lg--letter-spacing: -0.2px;
+  --text-title-lg--font-weight: 600;
+
+  --text-title-md: 1rem;
+  --text-title-md--line-height: 1.5rem;
+  --text-title-md--letter-spacing: -0.1px;
+  --text-title-md--font-weight: 600;
+
+  --text-body-lg: 1.125rem;
+  --text-body-lg--line-height: 1.75rem;
+  --text-body-lg--letter-spacing: 0px;
+  --text-body-lg--font-weight: 400;
+
+  --text-body-md: 0.9375rem;
+  --text-body-md--line-height: 1.5rem;
+  --text-body-md--letter-spacing: 0px;
+  --text-body-md--font-weight: 400;
+
+  --text-body-sm: 0.8125rem;
+  --text-body-sm--line-height: 1.25rem;
+  --text-body-sm--letter-spacing: 0px;
+  --text-body-sm--font-weight: 400;
+
+  --text-label-lg: 0.875rem;
+  --text-label-lg--line-height: 1.25rem;
+  --text-label-lg--letter-spacing: 0px;
+  --text-label-lg--font-weight: 600;
+
+  --text-label-sm: 0.75rem;
+  --text-label-sm--line-height: 1rem;
+  --text-label-sm--letter-spacing: 0.3px;
+  --text-label-sm--font-weight: 600;
+
+  --text-mono-metric: 1.75rem;
+  --text-mono-metric--line-height: 2.125rem;
+  --text-mono-metric--letter-spacing: -0.5px;
+  --text-mono-metric--font-weight: 700;
+
+  --text-mono-badge: 0.75rem;
+  --text-mono-badge--line-height: 1rem;
+  --text-mono-badge--letter-spacing: 0.2px;
+  --text-mono-badge--font-weight: 500;
+
+  /* Radii */
+  --radius-sm: 6px;
+  --radius-base: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+
+  /* Motion Timing */
+  --ease-state-change: ease-out;
+  --ease-surface-enter: cubic-bezier(0.2, 0, 0, 1);
+  --ease-surface-exit: cubic-bezier(0.3, 0, 1, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 4.5rem;
+  }
+
+  body {
+    font-family: var(--font-body);
+    background-color: var(--color-light-canvas);
+    color: var(--color-on-light-canvas);
+  }
+
+  input[type="range"] {
+    accent-color: #4F46E5;
+  }
+
+  input[type="range"]:focus-visible {
+    outline: 2px solid #4F46E5;
+    outline-offset: 4px;
+  }
+}

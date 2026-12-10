@@ -1,0 +1,78 @@
+---
+import '../styles/global.css';
+import siteConfig from '../data/siteConfig.json';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = siteConfig.seo.title,
+  description = siteConfig.seo.description,
+} = Astro.props;
+
+const canonicalUrl = `${siteConfig.brand.url}/`;
+const ogImageUrl = `${siteConfig.brand.url}${siteConfig.seo.ogImage}`;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  name: siteConfig.brand.name,
+  url: siteConfig.brand.url,
+  description: siteConfig.seo.description,
+  email: siteConfig.brand.email,
+  telephone: siteConfig.brand.phoneDisplay,
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: siteConfig.brand.city,
+    addressRegion: siteConfig.brand.state,
+    addressCountry: 'US',
+  },
+  areaServed: 'St. Louis, MO',
+  serviceType: siteConfig.seo.serviceTypes,
+};
+---
+
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- OpenGraph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={siteConfig.brand.name} />
+    <meta property="og:title" content={siteConfig.seo.ogTitle} />
+    <meta property="og:description" content={siteConfig.seo.ogDescription} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:locale" content="en_US" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={siteConfig.seo.ogTitle} />
+    <meta name="twitter:description" content={siteConfig.seo.ogDescription} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Local SEO Structured Data -->
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body class="bg-light-canvas text-on-light-canvas font-body antialiased selection:bg-primary selection:text-on-primary">
+    <div class="min-h-screen flex flex-col">
+      <slot />
+    </div>
+  </body>
+</html>

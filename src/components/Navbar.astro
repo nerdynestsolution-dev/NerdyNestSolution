@@ -1,0 +1,111 @@
+---
+import siteConfig from '../data/siteConfig.json';
+
+const { brand, navigation } = siteConfig;
+---
+
+<header class="sticky top-0 z-50 bg-obsidian/95 backdrop-blur border-b border-dark-border">
+  <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between gap-6">
+    <a
+      href="#top"
+      class="flex items-center gap-3 shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded"
+    >
+      <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <rect width="32" height="32" rx="8" fill="#111827" stroke="#293040" stroke-width="1"></rect>
+        <path d="M16 6L24.66 11V21L16 26L7.34 21V11L16 6Z" stroke="#4F46E5" stroke-width="1.75" stroke-linejoin="round"></path>
+        <path d="M16 10.5L20.76 13.25V18.75L16 21.5L11.24 18.75V13.25L16 10.5Z" stroke="#10B981" stroke-width="1.5" stroke-linejoin="round"></path>
+        <circle cx="16" cy="6" r="2" fill="#4F46E5"></circle>
+        <circle cx="24.66" cy="21" r="2" fill="#10B981"></circle>
+        <circle cx="7.34" cy="21" r="2" fill="#4F46E5"></circle>
+        <circle cx="16" cy="16" r="2.25" fill="#F8FAFC"></circle>
+      </svg>
+      <span class="font-headline text-title-md text-on-obsidian tracking-tight">{brand.name}</span>
+    </a>
+
+    <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-8">
+      {navigation.links.map((link) => (
+        <a
+          href={link.href}
+          class="font-label text-label-lg text-dark-muted hover:text-on-obsidian transition-colors duration-150 ease-out"
+        >
+          {link.label}
+        </a>
+      ))}
+    </nav>
+
+    <div class="flex items-center gap-3 shrink-0">
+      <a
+        href={navigation.cta.href}
+        class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-primary text-on-primary hover:bg-primary-hover transition-colors duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-obsidian"
+      >
+        <span class="font-label text-label-lg whitespace-nowrap">{navigation.cta.label}</span>
+      </a>
+
+      <button
+        type="button"
+        id="mobile-menu-toggle"
+        aria-expanded="false"
+        aria-controls="mobile-nav-drawer"
+        aria-label="Toggle navigation menu"
+        class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded bg-slate-dark border border-dark-border text-on-obsidian hover:border-primary transition-colors"
+      >
+        <svg id="mobile-menu-icon-open" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="4" y1="6" x2="20" y2="6"></line>
+          <line x1="4" y1="12" x2="20" y2="12"></line>
+          <line x1="4" y1="18" x2="20" y2="18"></line>
+        </svg>
+        <svg id="mobile-menu-icon-close" class="w-5 h-5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Drawer -->
+  <div id="mobile-nav-drawer" class="hidden md:hidden bg-slate-dark border-t border-dark-border px-6 py-4">
+    <nav aria-label="Mobile navigation" class="flex flex-col gap-3">
+      {navigation.links.map((link) => (
+        <a
+          href={link.href}
+          data-mobile-nav-link
+          class="font-label text-label-lg text-dark-muted hover:text-on-obsidian py-2 border-b border-dark-border/60 transition-colors"
+        >
+          {link.label}
+        </a>
+      ))}
+      <a
+        href={navigation.cta.href}
+        data-mobile-nav-link
+        class="mt-1 inline-flex items-center justify-center px-4 py-2.5 rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg"
+      >
+        {navigation.cta.label}
+      </a>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const toggleBtn = document.getElementById('mobile-menu-toggle');
+  const drawer = document.getElementById('mobile-nav-drawer');
+  const openIcon = document.getElementById('mobile-menu-icon-open');
+  const closeIcon = document.getElementById('mobile-menu-icon-close');
+
+  if (toggleBtn && drawer && openIcon && closeIcon) {
+    const setOpen = (isOpen: boolean) => {
+      toggleBtn.setAttribute('aria-expanded', String(isOpen));
+      drawer.classList.toggle('hidden', !isOpen);
+      openIcon.classList.toggle('hidden', isOpen);
+      closeIcon.classList.toggle('hidden', !isOpen);
+    };
+
+    toggleBtn.addEventListener('click', () => {
+      const currentlyOpen = toggleBtn.getAttribute('aria-expanded') === 'true';
+      setOpen(!currentlyOpen);
+    });
+
+    drawer.querySelectorAll('[data-mobile-nav-link]').forEach((link) => {
+      link.addEventListener('click', () => setOpen(false));
+    });
+  }
+</script>

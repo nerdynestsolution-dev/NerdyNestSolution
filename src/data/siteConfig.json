@@ -1,0 +1,347 @@
+{
+  "brand": {
+    "name": "Nerdy Nest Solution",
+    "domain": "nerdynestsolution.com",
+    "url": "https://nerdynestsolution.com",
+    "email": "hello@nerdynestsolution.com",
+    "phoneDisplay": "(314) 555-0199",
+    "phoneHref": "tel:+13145550199",
+    "city": "St. Louis",
+    "state": "MO",
+    "serviceArea": "St. Louis, MO & Metro East",
+    "formspreeId": "YOUR_FORMSPREE_ID"
+  },
+  "seo": {
+    "title": "Nerdy Nest Solution — St. Louis Web Engineering, Local SEO & Practical AI",
+    "description": "High-speed static websites, Google Map Pack local SEO, and 24/7 AI lead-capture automation engineered for St. Louis small and mid-sized businesses.",
+    "ogTitle": "Nerdy Nest Solution — Fast Websites, Local SEO & Practical AI in St. Louis",
+    "ogDescription": "Sub-second websites, top local map visibility, and 24/7 AI receptionist automation built for St. Louis businesses.",
+    "ogImage": "/og-image.svg",
+    "serviceTypes": [
+      "Custom High-Speed Web Development",
+      "Local SEO and Google Maps Optimization",
+      "AI Receptionist and Lead Capture Automation"
+    ]
+  },
+  "navigation": {
+    "links": [
+      { "label": "Blueprints", "href": "#blueprints" },
+      { "label": "Services", "href": "#services" },
+      { "label": "AI & ROI Demo", "href": "#demo" },
+      { "label": "Why Us", "href": "#why-us" }
+    ],
+    "cta": {
+      "label": "Get Free Audit",
+      "href": "#audit"
+    }
+  },
+  "hero": {
+    "eyebrow": "St. Louis Web Engineering • Local SEO • Practical AI",
+    "headline": "Fast Websites, Local Google Rankings & Practical AI for St. Louis Businesses.",
+    "subheadline": "We engineer sub-second static websites, strengthen your St. Louis Google Map Pack presence, and automate missed calls and bookings—so you keep more revenue without agency bloat.",
+    "primaryCta": {
+      "label": "See Live Blueprints",
+      "href": "#blueprints"
+    },
+    "secondaryCta": {
+      "label": "Get Free 5-Min Video Audit",
+      "href": "#audit"
+    },
+    "telemetry": {
+      "title": "Production Benchmark",
+      "badge": "LIVE EDGE",
+      "mobileSpeedLabel": "Mobile Speed",
+      "mobileSpeedValue": "99/100",
+      "mobileSpeedSub": "0.38s First Paint",
+      "mapPackLabel": "Map Pack Target",
+      "mapPackValue": "Top 3",
+      "mapPackSub": "STL Local Schema",
+      "aiStatusLabel": "AI Receptionist Status",
+      "aiStatusValue": "24/7 ACTIVE",
+      "missedCallLabel": "Missed-call SMS reply",
+      "missedCallValue": "< 4 sec",
+      "feeLabel": "3rd-party ordering fee",
+      "feeValue": "$0.00 (0%)"
+    },
+    "trustMetrics": [
+      {
+        "icon": "bolt",
+        "title": "99/100 Mobile Speed",
+        "subtitle": "Lighthouse verified"
+      },
+      {
+        "icon": "schedule",
+        "title": "48–72 Hr Launch",
+        "subtitle": "Rapid local rollout"
+      },
+      {
+        "icon": "code_off",
+        "title": "$0 Platform Bloat",
+        "subtitle": "Zero slow plugins"
+      },
+      {
+        "icon": "location_on",
+        "title": "St. Louis Local Support",
+        "subtitle": "Text-us-updates care"
+      }
+    ]
+  },
+  "services": {
+    "eyebrow": "Core Capabilities",
+    "headline": "Everything Your Local Business Needs to Win Online",
+    "subheadline": "No bloated retainers or sluggish page-builder themes. Just engineered speed, local search dominance, and practical AI that pays for itself.",
+    "items": [
+      {
+        "id": "websites",
+        "icon": "bolt",
+        "badge": "< 0.4s Load",
+        "title": "High-Speed Websites & Hands-Off Maintenance",
+        "description": "Sub-second mobile performance built on clean static edge architecture, paired with 'text-us-your-changes' updates whenever your menu, hours, or offers change.",
+        "bullets": [
+          "Sub-second load times (99/100 mobile score)",
+          "'Text-us-your-changes' concierge updates",
+          "Commission-free direct ordering & booking flows"
+        ]
+      },
+      {
+        "id": "seo",
+        "icon": "location_on",
+        "badge": "Top 3 Map Pack",
+        "title": "Local SEO & Google Maps Ranking",
+        "description": "Capture high-intent St. Louis customers searching nearby before they ever click a competitor or get siphoned into a third-party marketplace.",
+        "bullets": [
+          "Valid local JSON-LD structured schema",
+          "Google Business Profile optimization",
+          "St. Louis neighborhood search landing structure"
+        ]
+      },
+      {
+        "id": "ai",
+        "icon": "smart_toy",
+        "badge": "24/7 Lead Capture",
+        "title": "Practical AI Solutions",
+        "description": "Grounded, reliable AI workflows that answer customer questions, capture missed calls via SMS, respond to reviews, and route qualified leads.",
+        "bullets": [
+          "24/7 AI chat & SMS receptionist",
+          "Automated Google review responses",
+          "Instant lead routing to email or phone"
+        ]
+      }
+    ]
+  },
+  "roiCalculator": {
+    "title": "Commission & Missed-Lead Savings Calculator",
+    "subtitle": "See how much commission stays in your pocket when orders and bookings flow through your own direct website.",
+    "ctaLabel": "Keep This Profit — Request Free Audit",
+    "sliders": {
+      "orders": {
+        "label": "Monthly Orders / Bookings",
+        "min": 50,
+        "max": 1000,
+        "step": 10,
+        "default": 250
+      },
+      "orderValue": {
+        "label": "Average Order / Job Value ($)",
+        "min": 15,
+        "max": 250,
+        "step": 5,
+        "default": 35
+      },
+      "commission": {
+        "label": "Third-Party App Commission %",
+        "min": 10,
+        "max": 30,
+        "step": 1,
+        "default": 20
+      }
+    }
+  },
+  "aiSandbox": {
+    "title": "Interactive AI Receptionist Sandbox",
+    "status": "ONLINE",
+    "modes": [
+      {
+        "id": "bar-restaurant",
+        "label": "Bar & Restaurant",
+        "businessLabel": "Neighborhood Bar & Grill",
+        "greeting": "Hi! I'm the 24/7 AI Receptionist for your Bar & Restaurant blueprint. Ask about patio tables, tonight's game, or private party bookings.",
+        "initialUser": "Can I book your party room for 40 people this Saturday?",
+        "initialReply": "Yes! Our private event room seats up to 60 guests and is open this Saturday evening with zero room rental fee when paired with a bar & kitchen tab. What time would your group arrive, and what is the best number to text your reservation hold?",
+        "initialCapture": "Lead Captured: Private Party (40 Guests • Saturday) → Sent to Event Coordinator via SMS & Email",
+        "quickQuestions": [
+          "Can I book your party room for 40 people this Saturday?",
+          "Are you showing tonight's St. Louis game with sound?",
+          "How do I place a direct carryout order?"
+        ],
+        "responses": {
+          "Can I book your party room for 40 people this Saturday?": {
+            "reply": "Yes! Our private event room seats up to 60 guests and is open this Saturday evening with zero room rental fee when paired with a bar & kitchen tab. What time would your group arrive, and what is the best number to text your reservation hold?",
+            "capture": "Lead Captured: Private Party (40 Guests • Saturday) → Sent to Event Coordinator via SMS & Email"
+          },
+          "Are you showing tonight's St. Louis game with sound?": {
+            "reply": "Yes—we have all 14 screens tuned to tonight's St. Louis matchup with full game audio in the main room. Want me to hold a high-top table 30 minutes before kickoff?",
+            "capture": "Lead Captured: Game-Day Table Hold Inquiry → Instant SMS Confirmation Ready"
+          },
+          "How do I place a direct carryout order?": {
+            "reply": "Tap 'Order Direct' right at the top of our page for menu prices with $0 third-party delivery app markups. Kitchen pickup averages 18 minutes.",
+            "capture": "Conversion Routed: Direct Commission-Free Carryout Link Dispatched"
+          }
+        }
+      },
+      {
+        "id": "retail-bakery",
+        "label": "Retail & Bakery",
+        "businessLabel": "Artisan Bakery & Carryout",
+        "greeting": "Welcome to the Retail & Bakery AI Receptionist demo! Ask about today's hours, gluten-free bakes, or holiday custom orders.",
+        "initialUser": "Are you open today and do you have gluten-free options?",
+        "initialReply": "Yes, we're open today from 7:00 AM to 3:00 PM! We bake flourless chocolate tortes, almond-flour tarts, and gluten-friendly seasonal loaves each morning. Would you like me to set a box aside for counter pickup?",
+        "initialCapture": "Lead Captured: Same-Day Pickup & Dietary Inquiry → Logged for Counter Team",
+        "quickQuestions": [
+          "Are you open today and do you have gluten-free options?",
+          "Can I pre-order 3 dozen pastries for Friday morning?",
+          "What is your custom cake notice policy?"
+        ],
+        "responses": {
+          "Are you open today and do you have gluten-free options?": {
+            "reply": "Yes, we're open today from 7:00 AM to 3:00 PM! We bake flourless chocolate tortes, almond-flour tarts, and gluten-friendly seasonal loaves each morning. Would you like me to set a box aside for counter pickup?",
+            "capture": "Lead Captured: Same-Day Pickup & Dietary Inquiry → Logged for Counter Team"
+          },
+          "Can I pre-order 3 dozen pastries for Friday morning?": {
+            "reply": "Absolutely—our assorted 36-piece office box is $84 with direct pickup ready as early as 7:15 AM Friday. Share your name and phone number and I'll send the direct invoice link.",
+            "capture": "Lead Captured: Catering Box Pre-Order (Friday AM) → Routed to Bakery Order Desk"
+          },
+          "What is your custom cake notice policy?": {
+            "reply": "Custom tiered cakes require 5 days' notice and a 50% deposit, while standard 8-inch celebration cakes can be ordered 48 hours ahead. Want our custom order form link?",
+            "capture": "Lead Captured: Custom Cake Policy & Intake Form Link Sent"
+          }
+        }
+      },
+      {
+        "id": "contractor-b2b",
+        "label": "Contractor / B2B",
+        "businessLabel": "Commercial Engineering & Trade",
+        "greeting": "Hi! You've reached the Contractor & B2B AI Receptionist demo. Ask for project quotes, service coverage, or RFP scheduling.",
+        "initialUser": "Can I get a quote for commercial HVAC design?",
+        "initialReply": "Certainly—we handle commercial HVAC design, load calculations, and permitting across St. Louis City, St. Louis County, and St. Charles. If you share your building square footage and timeline, I can book a 15-minute scope call with a principal engineer tomorrow.",
+        "initialCapture": "Lead Captured: Commercial HVAC Design Quote → Routed to Principal Engineer & CRM",
+        "quickQuestions": [
+          "Can I get a quote for commercial HVAC design?",
+          "Do you handle bulk commercial supply orders?",
+          "Which St. Louis counties do you service?"
+        ],
+        "responses": {
+          "Can I get a quote for commercial HVAC design?": {
+            "reply": "Certainly—we handle commercial HVAC design, load calculations, and permitting across St. Louis City, St. Louis County, and St. Charles. If you share your building square footage and timeline, I can book a 15-minute scope call with a principal engineer tomorrow.",
+            "capture": "Lead Captured: Commercial HVAC Design Quote → Routed to Principal Engineer & CRM"
+          },
+          "Do you handle bulk commercial supply orders?": {
+            "reply": "Yes—we supply commercial accounts with volume tier pricing and same-week jobsite delivery. Drop your item list or email and our estimator will return a formal quote within 4 business hours.",
+            "capture": "Lead Captured: Bulk Commercial Quote Request → Assigned to Account Estimator"
+          },
+          "Which St. Louis counties do you service?": {
+            "reply": "Our licensed crews cover St. Louis City, St. Louis County, St. Charles County, Jefferson County, and Metro East Illinois.",
+            "capture": "Lead Captured: Service Area Qualified (Metro STL) → Instant Callback Option Offered"
+          }
+        }
+      }
+    ]
+  },
+  "comparison": {
+    "eyebrow": "Side-by-Side Comparison",
+    "headline": "DIY Builders vs. Traditional Agencies vs. Nerdy Nest Solution",
+    "subheadline": "Why St. Louis business owners leave slow template builders and overpriced agency retainers for an engineering partner.",
+    "columns": [
+      "Capability",
+      "DIY Builders (Wix/GoDaddy)",
+      "Traditional Agencies ($3k–$8k+)",
+      "Nerdy Nest Solution"
+    ],
+    "rows": [
+      {
+        "capability": "Launch Timeline",
+        "diy": "Weeks of late-night DIY tinkering",
+        "agency": "8–12 weeks of discovery meetings",
+        "nerdyNest": "48–72 Hours to Live Prototype",
+        "highlight": "emerald"
+      },
+      {
+        "capability": "Mobile Load Speed",
+        "diy": "3.5s – 6.0s (bloated builder scripts)",
+        "agency": "2.5s – 4.5s (heavy WordPress themes)",
+        "nerdyNest": "< 0.4s (99/100 Mobile Score)",
+        "highlight": "emerald"
+      },
+      {
+        "capability": "Ongoing Updates",
+        "diy": "You fix broken layouts & plugins",
+        "agency": "Support ticket queues & hourly fees",
+        "nerdyNest": "Text-us-your-changes care included",
+        "highlight": "ink"
+      },
+      {
+        "capability": "Total Cost & Transparency",
+        "diy": "Stacking app fees & renewal jumps",
+        "agency": "$3,000–$8,000+ upfront + retainers",
+        "nerdyNest": "Transparent local flat pricing",
+        "highlight": "ink"
+      },
+      {
+        "capability": "Local SEO & Google Maps",
+        "diy": "Basic page titles only",
+        "agency": "Sold as a costly monthly add-on",
+        "nerdyNest": "Built-in STL Local Schema & GBP sync",
+        "highlight": "emerald"
+      },
+      {
+        "capability": "24/7 AI Lead Capture",
+        "diy": "Not included",
+        "agency": "Rarely built or third-party upsell",
+        "nerdyNest": "AI Chat, SMS Reply & Lead Routing",
+        "highlight": "emerald"
+      }
+    ]
+  },
+  "processSteps": {
+    "eyebrow": "How It Works",
+    "headline": "From Audit to Live Site in 3 Simple Steps",
+    "steps": [
+      {
+        "number": "STEP 1",
+        "title": "Free 5-Min Video Audit",
+        "description": "We record a 5-minute Loom-style video reviewing your mobile speed, Google Maps ranking, and missed-lead gaps—zero sales pressure."
+      },
+      {
+        "number": "STEP 2",
+        "title": "Live Blueprint in 48 Hours",
+        "description": "Click through a working, St. Louis-tailored prototype with your real brand, menu or service catalog, and AI receptionist ready to test."
+      },
+      {
+        "number": "STEP 3",
+        "title": "Launch & Hands-Off Care",
+        "description": "We handle DNS, SSL, Cloudflare edge hosting, and local schema. Need a menu price or hours update? Just text us and it goes live."
+      }
+    ]
+  },
+  "auditForm": {
+    "badge": "FREE 5-MIN VIDEO AUDIT",
+    "headline": "Get Your Custom Speed, Google Maps & AI Breakdown",
+    "description": "Tell us about your St. Louis business. Within 24 hours, we'll send a personalized 5-minute video showing exactly how to rank higher locally and convert more visitors.",
+    "bullets": [
+      "Zero obligation and zero high-pressure sales calls",
+      "Includes mobile speed test & Google Map Pack audit",
+      "Built locally for St. Louis & Metro East businesses"
+    ],
+    "goals": [
+      "New Website / Redesign",
+      "Local Google Maps SEO",
+      "AI Lead Capture / Automation"
+    ],
+    "submitLabel": "Get My Free 5-Min Video Audit"
+  },
+  "footer": {
+    "tagline": "High-Speed Websites, Local SEO & Practical AI Engineering • Serving St. Louis, MO & Metro East",
+    "badge": "St. Louis, MO Service Area",
+    "copyright": "Nerdy Nest Solution. All rights reserved."
+  }
+}

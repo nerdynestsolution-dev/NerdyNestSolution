@@ -1,0 +1,254 @@
+---
+import siteConfig from '../data/siteConfig.json';
+
+const { aiSandbox } = siteConfig;
+---
+
+<div id="ai-demo" class="bg-slate-dark border border-dark-border rounded-lg p-6 md:p-8 flex flex-col justify-between gap-5">
+  <div class="flex flex-col gap-4">
+    <div class="flex flex-wrap items-center justify-between gap-3 border-b border-dark-border pb-4">
+      <div class="flex items-center gap-2.5">
+        <svg class="w-5 h-5 text-emerald-roi shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+        </svg>
+        <h3 class="font-headline text-title-lg text-on-slate-dark">{aiSandbox.title}</h3>
+      </div>
+      <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-obsidian border border-dark-border font-mono text-mono-badge text-emerald-roi">
+        <span class="w-1.5 h-1.5 rounded-full bg-emerald-roi" aria-hidden="true"></span>
+        {aiSandbox.status}
+      </span>
+    </div>
+
+    <!-- 3 Business Mode Buttons -->
+    <div class="flex flex-wrap gap-2" role="group" aria-label="Local Business Mode">
+      {aiSandbox.modes.map((mode, idx) => (
+        <button
+          type="button"
+          data-ai-mode-idx={idx}
+          aria-pressed={idx === 0 ? 'true' : 'false'}
+          class:list={[
+            'px-3 py-1.5 rounded font-label text-label-sm transition-colors duration-150 ease-out cursor-pointer',
+            idx === 0
+              ? 'bg-primary text-on-primary'
+              : 'bg-obsidian text-dark-muted border border-dark-border hover:text-on-obsidian',
+          ]}
+        >
+          {mode.label}
+        </button>
+      ))}
+    </div>
+
+    <!-- Simulated SMS / Web Chat Transcript -->
+    <div
+      id="ai-chat-log"
+      aria-live="polite"
+      class="bg-obsidian border border-dark-border rounded-md p-4 h-72 overflow-y-auto flex flex-col gap-3"
+    >
+      <!-- Hydrated safely by vanilla JS -->
+    </div>
+  </div>
+
+  <!-- Quick Customer Questions & Custom Input -->
+  <div class="flex flex-col gap-3">
+    <div id="ai-quick-prompts" class="flex flex-wrap gap-2">
+      <!-- Populated by vanilla JS -->
+    </div>
+
+    <form id="ai-chat-form" class="flex items-center gap-2">
+      <label for="ai-chat-input" class="sr-only">Ask a customer question</label>
+      <input
+        id="ai-chat-input"
+        type="text"
+        placeholder="Type a customer question to test instant AI + lead capture..."
+        class="flex-1 min-w-0 px-3.5 py-2.5 rounded bg-obsidian text-on-obsidian border border-dark-border placeholder:text-dark-muted focus:border-primary focus:ring-2 focus:ring-primary/30 focus:outline-none text-body-sm"
+      />
+      <button
+        type="submit"
+        aria-label="Send message"
+        class="inline-flex items-center justify-center w-10 h-10 rounded bg-primary text-on-primary hover:bg-primary-hover transition-colors duration-150 shrink-0 cursor-pointer"
+      >
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="22" y1="2" x2="11" y2="13"></line>
+          <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+        </svg>
+      </button>
+    </form>
+  </div>
+
+  <script type="application/json" id="ai-sandbox-data" set:html={JSON.stringify(aiSandbox.modes)} />
+</div>
+
+<script>
+  interface AIResponseItem {
+    reply: string;
+    capture: string;
+  }
+
+  interface AIMode {
+    id: string;
+    label: string;
+    businessLabel: string;
+    greeting: string;
+    initialUser: string;
+    initialReply: string;
+    initialCapture: string;
+    quickQuestions: string[];
+    responses: Record<string, AIResponseItem>;
+  }
+
+  interface ChatMessage {
+    role: 'ai' | 'user' | 'capture';
+    text: string;
+  }
+
+  const sandboxDataEl = document.getElementById('ai-sandbox-data');
+  if (sandboxDataEl?.textContent) {
+    const modes: AIMode[] = JSON.parse(sandboxDataEl.textContent);
+    const modeButtons = document.querySelectorAll<HTMLButtonElement>('[data-ai-mode-idx]');
+    const chatLog = document.getElementById('ai-chat-log');
+    const quickPromptsEl = document.getElementById('ai-quick-prompts');
+    const chatForm = document.getElementById('ai-chat-form') as HTMLFormElement | null;
+    const chatInput = document.getElementById('ai-chat-input') as HTMLInputElement | null;
+
+    let currentModeIdx = 0;
+    let messages: ChatMessage[] = [];
+    let pendingTimer: number | null = null;
+
+    const createMessageNode = (msg: ChatMessage) => {
+      if (msg.role === 'user') {
+        const wrapper = document.createElement('div');
+        wrapper.className = 'flex justify-end';
+        const bubble = document.createElement('div');
+        bubble.className = 'bg-primary text-on-primary rounded-md px-3.5 py-2.5 font-body text-body-sm max-w-[85%]';
+        bubble.textContent = msg.text;
+        wrapper.appendChild(bubble);
+        return wrapper;
+      }
+
+      if (msg.role === 'capture') {
+        const card = document.createElement('div');
+        card.className = 'flex items-center gap-2 px-3 py-2 rounded bg-emerald-container/15 border border-emerald-roi/40 font-mono text-mono-badge text-emerald-roi';
+
+        const dot = document.createElement('span');
+        dot.className = 'w-2 h-2 rounded-full bg-emerald-roi shrink-0';
+        dot.setAttribute('aria-hidden', 'true');
+
+        const label = document.createElement('span');
+        label.textContent = msg.text;
+
+        card.append(dot, label);
+        return card;
+      }
+
+      const row = document.createElement('div');
+      row.className = 'flex items-start gap-2.5 max-w-[90%]';
+
+      const badge = document.createElement('span');
+      badge.className = 'px-2 py-0.5 rounded bg-emerald-container text-on-emerald-container font-mono text-mono-badge shrink-0 mt-0.5';
+      badge.textContent = 'AI';
+
+      const bubble = document.createElement('div');
+      bubble.className = 'bg-slate-dark border border-dark-border rounded-md px-3.5 py-2.5 font-body text-body-sm text-on-slate-dark';
+      bubble.textContent = msg.text;
+
+      row.append(badge, bubble);
+      return row;
+    };
+
+    const renderChat = () => {
+      if (!chatLog) return;
+      chatLog.replaceChildren(...messages.map(createMessageNode));
+      chatLog.scrollTop = chatLog.scrollHeight;
+    };
+
+    const appendReplyWithLeadCapture = (replyText: string, captureText: string) => {
+      if (pendingTimer !== null) {
+        window.clearTimeout(pendingTimer);
+      }
+
+      if (!chatLog) return;
+      const typingRow = createMessageNode({ role: 'ai', text: 'Checking availability & preparing instant response...' });
+      chatLog.appendChild(typingRow);
+      chatLog.scrollTop = chatLog.scrollHeight;
+
+      pendingTimer = window.setTimeout(() => {
+        messages.push({ role: 'ai', text: replyText });
+        messages.push({ role: 'capture', text: captureText });
+        renderChat();
+        pendingTimer = null;
+      }, 200);
+    };
+
+    const renderQuickPrompts = (mode: AIMode) => {
+      if (!quickPromptsEl) return;
+      const buttons = mode.quickQuestions.map((question) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'px-2.5 py-1.5 rounded bg-obsidian border border-dark-border text-dark-muted hover:text-on-obsidian hover:border-primary font-body text-body-sm text-left transition-colors cursor-pointer';
+        btn.textContent = question;
+        btn.addEventListener('click', () => {
+          messages.push({ role: 'user', text: question });
+          renderChat();
+          const matched = mode.responses[question];
+          const reply = matched?.reply ?? `Got it—I've checked our ${mode.businessLabel} schedule and can send you a direct confirmation link now.`;
+          const capture = matched?.capture ?? `Lead Captured (${mode.label}) → Owner SMS & Email Notification Dispatched`;
+          appendReplyWithLeadCapture(reply, capture);
+        });
+        return btn;
+      });
+      quickPromptsEl.replaceChildren(...buttons);
+    };
+
+    const selectMode = (idx: number) => {
+      const mode = modes[idx];
+      if (!mode) return;
+      if (pendingTimer !== null) {
+        window.clearTimeout(pendingTimer);
+        pendingTimer = null;
+      }
+
+      currentModeIdx = idx;
+      messages = [
+        { role: 'ai', text: mode.greeting },
+        { role: 'user', text: mode.initialUser },
+        { role: 'ai', text: mode.initialReply },
+        { role: 'capture', text: mode.initialCapture },
+      ];
+
+      modeButtons.forEach((btn, i) => {
+        const active = i === idx;
+        btn.setAttribute('aria-pressed', String(active));
+        btn.className = active
+          ? 'px-3 py-1.5 rounded bg-primary text-on-primary font-label text-label-sm transition-colors duration-150 ease-out cursor-pointer'
+          : 'px-3 py-1.5 rounded bg-obsidian text-dark-muted border border-dark-border hover:text-on-obsidian font-label text-label-sm transition-colors duration-150 ease-out cursor-pointer';
+      });
+
+      renderChat();
+      renderQuickPrompts(mode);
+    };
+
+    modeButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const idx = Number(btn.dataset.aiModeIdx ?? 0);
+        selectMode(idx);
+      });
+    });
+
+    chatForm?.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const query = chatInput?.value.trim() ?? '';
+      if (!query || !chatInput) return;
+
+      const mode = modes[currentModeIdx];
+      chatInput.value = '';
+      messages.push({ role: 'user', text: query });
+      renderChat();
+
+      const reply = `Thanks for reaching out about "${query}". Our ${mode.businessLabel} team handles that directly in St. Louis—drop your phone or email and I'll text you our direct booking/quote link right away.`;
+      const capture = `Lead Captured (${mode.label}): "${query.slice(0, 48)}${query.length > 48 ? '…' : ''}" → SMS & Email Alert Sent`;
+      appendReplyWithLeadCapture(reply, capture);
+    });
+
+    selectMode(0);
+  }
+</script>

@@ -1,0 +1,128 @@
+---
+import siteConfig from '../data/siteConfig.json';
+
+const { hero } = siteConfig;
+---
+
+<section class="bg-obsidian text-on-obsidian border-b border-dark-border py-16 md:py-20">
+  <div class="max-w-7xl mx-auto px-6 flex flex-col gap-12">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+      <!-- Hero Copy & Dual CTAs -->
+      <div class="lg:col-span-7 flex flex-col items-start gap-6">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-dark border border-dark-border">
+          <span class="w-2 h-2 rounded-full bg-emerald-roi shrink-0" aria-hidden="true"></span>
+          <span class="font-mono text-mono-badge text-dark-muted">{hero.eyebrow}</span>
+        </div>
+
+        <h1 class="font-display text-display-xl-mobile md:text-display-xl text-on-obsidian text-balance">
+          {hero.headline}
+        </h1>
+
+        <p class="font-body text-body-lg text-dark-muted max-w-prose text-pretty">
+          {hero.subheadline}
+        </p>
+
+        <div class="flex flex-wrap items-center gap-4 pt-2">
+          <a
+            href={hero.primaryCta.href}
+            class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded bg-primary text-on-primary hover:bg-primary-hover transition-colors duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+          >
+            <span class="font-label text-label-lg">{hero.primaryCta.label}</span>
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </a>
+
+          <a
+            href={hero.secondaryCta.href}
+            class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded bg-slate-dark text-on-slate-dark border border-dark-border hover:border-primary transition-colors duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+          >
+            <span class="font-label text-label-lg">{hero.secondaryCta.label}</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Studio Telemetry Panel -->
+      <div class="lg:col-span-5">
+        <div class="bg-slate-dark border border-dark-border rounded-lg p-6 flex flex-col gap-5">
+          <div class="flex items-center justify-between border-b border-dark-border pb-4">
+            <div class="flex items-center gap-2">
+              <svg class="w-5 h-5 text-emerald-roi shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 14l4-4"></path>
+                <path d="M3.34 19a10 10 0 1 1 17.32 0"></path>
+              </svg>
+              <span class="font-label text-label-lg text-on-slate-dark">{hero.telemetry.title}</span>
+            </div>
+            <span class="px-2.5 py-1 rounded-full bg-emerald-container text-on-emerald-container font-mono text-mono-badge tabular-nums shrink-0 whitespace-nowrap">
+              {hero.telemetry.badge}
+            </span>
+          </div>
+
+          <div class="grid grid-cols-2 gap-4">
+            <div class="bg-obsidian border border-dark-border rounded-md p-4 flex flex-col gap-1">
+              <span class="font-body text-body-sm text-dark-muted">{hero.telemetry.mobileSpeedLabel}</span>
+              <span class="font-mono text-mono-metric text-emerald-roi tabular-nums">{hero.telemetry.mobileSpeedValue}</span>
+              <span class="font-mono text-mono-badge text-dark-muted">{hero.telemetry.mobileSpeedSub}</span>
+            </div>
+            <div class="bg-obsidian border border-dark-border rounded-md p-4 flex flex-col gap-1">
+              <span class="font-body text-body-sm text-dark-muted">{hero.telemetry.mapPackLabel}</span>
+              <span class="font-mono text-mono-metric text-on-obsidian tabular-nums">{hero.telemetry.mapPackValue}</span>
+              <span class="font-mono text-mono-badge text-dark-muted">{hero.telemetry.mapPackSub}</span>
+            </div>
+          </div>
+
+          <div class="bg-obsidian border border-dark-border rounded-md p-4 flex flex-col gap-3">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-sm text-dark-muted">{hero.telemetry.aiStatusLabel}</span>
+              <span class="font-mono text-mono-badge text-emerald-roi">{hero.telemetry.aiStatusValue}</span>
+            </div>
+            <div class="flex items-center justify-between text-body-sm">
+              <span class="text-dark-muted">{hero.telemetry.missedCallLabel}</span>
+              <span class="font-mono text-mono-badge text-on-obsidian tabular-nums">{hero.telemetry.missedCallValue}</span>
+            </div>
+            <div class="flex items-center justify-between text-body-sm">
+              <span class="text-dark-muted">{hero.telemetry.feeLabel}</span>
+              <span class="font-mono text-mono-badge text-emerald-roi tabular-nums">{hero.telemetry.feeValue}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Trust Metrics Bar -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 pt-6 border-t border-dark-border">
+      {hero.trustMetrics.map((metric) => (
+        <div class="bg-slate-dark border border-dark-border rounded-md px-4 py-3.5 flex items-center gap-3">
+          {metric.icon === 'bolt' && (
+            <svg class="w-5 h-5 text-emerald-roi shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+            </svg>
+          )}
+          {metric.icon === 'schedule' && (
+            <svg class="w-5 h-5 text-emerald-roi shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+          )}
+          {metric.icon === 'code_off' && (
+            <svg class="w-5 h-5 text-emerald-roi shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="16 18 22 12 16 6"></polyline>
+              <polyline points="8 6 2 12 8 18"></polyline>
+            </svg>
+          )}
+          {metric.icon === 'location_on' && (
+            <svg class="w-5 h-5 text-emerald-roi shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+              <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+          )}
+          <div class="flex flex-col">
+            <span class="font-mono text-label-lg text-on-slate-dark tabular-nums">{metric.title}</span>
+            <span class="font-body text-body-sm text-dark-muted">{metric.subtitle}</span>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

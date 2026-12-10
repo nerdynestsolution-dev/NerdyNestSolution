@@ -1,0 +1,49 @@
+---
+import siteConfig from '../data/siteConfig.json';
+
+const { comparison } = siteConfig;
+---
+
+<section id="why-us" class="bg-light-canvas text-on-light-canvas py-16 md:py-20 border-b border-light-border">
+  <div class="max-w-7xl mx-auto px-6 flex flex-col gap-10">
+    <div class="flex flex-col gap-2 max-w-2xl">
+      <span class="font-mono text-mono-badge text-primary uppercase">{comparison.eyebrow}</span>
+      <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-light-canvas text-balance">
+        {comparison.headline}
+      </h2>
+      <p class="font-body text-body-md text-light-muted">
+        {comparison.subheadline}
+      </p>
+    </div>
+
+    <div class="overflow-x-auto rounded-lg border border-light-border bg-light-surface">
+      <table class="w-full min-w-[680px] text-left border-collapse">
+        <thead>
+          <tr class="border-b border-light-border bg-light-canvas">
+            <th class="p-5 font-headline text-title-md text-on-light-surface">{comparison.columns[0]}</th>
+            <th class="p-5 font-headline text-title-md text-light-muted">{comparison.columns[1]}</th>
+            <th class="p-5 font-headline text-title-md text-light-muted">{comparison.columns[2]}</th>
+            <th class="p-5 font-headline text-title-md text-on-primary bg-primary">{comparison.columns[3]}</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-light-border font-body text-body-md">
+          {comparison.rows.map((row) => (
+            <tr>
+              <td class="p-5 font-label text-label-lg text-on-light-surface">{row.capability}</td>
+              <td class="p-5 text-light-muted">{row.diy}</td>
+              <td class="p-5 text-light-muted">{row.agency}</td>
+              <td
+                class:list={[
+                  'p-5 bg-primary-container/25 font-label text-label-lg tabular-nums',
+                  row.highlight === 'emerald' ? 'text-emerald-text font-mono' : 'text-on-light-surface',
+                ]}
+              >
+                {row.nerdyNest}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>

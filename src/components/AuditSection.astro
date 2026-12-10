@@ -1,0 +1,285 @@
+---
+import siteConfig from '../data/siteConfig.json';
+
+const { brand, processSteps, auditForm } = siteConfig;
+const formspreeAction = `https://formspree.io/f/${brand.formspreeId}`;
+---
+
+<section id="process" class="bg-light-surface text-on-light-surface py-16 md:py-20">
+  <div class="max-w-7xl mx-auto px-6 flex flex-col gap-14">
+    <!-- 3-Step Process -->
+    <div class="flex flex-col gap-8">
+      <div class="flex flex-col gap-2 max-w-2xl">
+        <span class="font-mono text-mono-badge text-primary uppercase">{processSteps.eyebrow}</span>
+        <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-light-surface text-balance">
+          {processSteps.headline}
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {processSteps.steps.map((step) => (
+          <div class="bg-light-canvas border border-light-border rounded-lg p-6 flex flex-col gap-3">
+            <span class="font-mono text-mono-badge text-primary">{step.number}</span>
+            <h3 class="font-headline text-title-lg text-on-light-surface">{step.title}</h3>
+            <p class="font-body text-body-md text-light-muted">{step.description}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <!-- Free 5-Minute Website & Google Maps Audit Form -->
+    <div
+      id="audit"
+      class="bg-obsidian text-on-obsidian border border-dark-border rounded-xl p-6 md:p-10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start"
+    >
+      <div class="lg:col-span-5 flex flex-col gap-5">
+        <span class="inline-flex self-start px-3 py-1 rounded-full bg-slate-dark border border-dark-border font-mono text-mono-badge text-emerald-roi">
+          {auditForm.badge}
+        </span>
+        <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-obsidian text-balance">
+          {auditForm.headline}
+        </h2>
+        <p class="font-body text-body-md text-dark-muted">
+          {auditForm.description}
+        </p>
+        <div class="pt-4 border-t border-dark-border flex flex-col gap-3">
+          {auditForm.bullets.map((bullet) => (
+            <div class="flex items-center gap-3 text-body-sm text-dark-muted">
+              <svg class="w-4 h-4 text-emerald-roi shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                <polyline points="22 4 12 14.01 9 11.01"></polyline>
+              </svg>
+              <span>{bullet}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div class="lg:col-span-7 bg-light-surface text-on-light-surface rounded-lg p-6 md:p-8">
+        <form
+          id="audit-request-form"
+          action={formspreeAction}
+          method="POST"
+          class="flex flex-col gap-5"
+        >
+          <input type="hidden" name="_subject" value="New Free 5-Min Audit Request — Nerdy Nest Solution" />
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <label class="flex flex-col gap-1.5">
+              <span class="font-label text-label-lg text-on-light-surface">Full Name *</span>
+              <input
+                id="form-name"
+                name="fullName"
+                type="text"
+                required
+                placeholder="e.g., Jordan Miller"
+                class="w-full px-3.5 py-2.5 rounded bg-light-surface text-on-light-surface border border-light-border placeholder:text-light-muted focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
+              />
+            </label>
+
+            <label class="flex flex-col gap-1.5">
+              <span class="font-label text-label-lg text-on-light-surface">Business Name *</span>
+              <input
+                id="form-business"
+                name="businessName"
+                type="text"
+                required
+                placeholder="e.g., Midtown Bakehouse"
+                class="w-full px-3.5 py-2.5 rounded bg-light-surface text-on-light-surface border border-light-border placeholder:text-light-muted focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
+              />
+            </label>
+          </div>
+
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-lg text-on-light-surface">Current Website URL (optional)</span>
+            <div class="relative flex items-center">
+              <svg class="w-4 h-4 absolute left-3 text-light-muted pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="2" y1="12" x2="22" y2="12"></line>
+                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+              </svg>
+              <input
+                id="form-url"
+                name="websiteUrl"
+                type="url"
+                placeholder="https://yourbusiness.com"
+                class="w-full pl-10 pr-3.5 py-2.5 rounded bg-light-surface text-on-light-surface border border-light-border placeholder:text-light-muted focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
+              />
+            </div>
+          </label>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <label class="flex flex-col gap-1.5">
+              <span class="font-label text-label-lg text-on-light-surface">Email *</span>
+              <input
+                id="form-email"
+                name="email"
+                type="email"
+                required
+                inputmode="email"
+                placeholder="you@business.com"
+                class="w-full px-3.5 py-2.5 rounded bg-light-surface text-on-light-surface border border-light-border placeholder:text-light-muted focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
+              />
+            </label>
+
+            <label class="flex flex-col gap-1.5">
+              <span class="font-label text-label-lg text-on-light-surface">Phone Number</span>
+              <input
+                id="form-phone"
+                name="phone"
+                type="tel"
+                inputmode="tel"
+                placeholder="(314) 555-0192"
+                class="w-full px-3.5 py-2.5 rounded bg-light-surface text-on-light-surface border border-light-border placeholder:text-light-muted focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
+              />
+            </label>
+          </div>
+
+          <fieldset class="flex flex-col gap-2.5">
+            <legend class="font-label text-label-lg text-on-light-surface mb-1">Primary Goal</legend>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              {auditForm.goals.map((goal, idx) => (
+                <label class="flex items-center gap-2.5 p-3 rounded border border-light-border bg-light-canvas cursor-pointer hover:border-primary transition-colors">
+                  <input
+                    type="checkbox"
+                    name="primaryGoal"
+                    value={goal}
+                    checked={idx === 0}
+                    class="rounded border-light-border text-primary focus:ring-primary"
+                  />
+                  <span class="font-body text-body-sm text-on-light-surface">{goal}</span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-lg text-on-light-surface">Notes</span>
+            <textarea
+              id="audit-notes"
+              name="notes"
+              rows={3}
+              placeholder="Tell us about your current site, target neighborhoods, or which blueprint caught your eye..."
+              class="w-full px-3.5 py-2.5 rounded bg-light-surface text-on-light-surface border border-light-border placeholder:text-light-muted focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none resize-y"
+            ></textarea>
+          </label>
+
+          <!-- Inline Error Alert -->
+          <div
+            id="audit-error"
+            role="alert"
+            class="hidden items-start gap-2.5 p-3.5 rounded bg-error/10 border border-error/30 text-error font-body text-body-sm"
+          >
+            <svg class="w-4 h-4 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="12" y1="8" x2="12" y2="12"></line>
+              <line x1="12" y1="16" x2="12.01" y2="16"></line>
+            </svg>
+            <span id="audit-error-msg">We could not send your request right now. Please check your Formspree endpoint or try again.</span>
+          </div>
+
+          <button
+            type="submit"
+            id="audit-submit-btn"
+            class="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded bg-primary text-on-primary hover:bg-primary-hover disabled:opacity-60 disabled:cursor-not-allowed transition-colors duration-150 ease-out cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+          >
+            <span id="audit-submit-label" class="font-label text-label-lg whitespace-nowrap">{auditForm.submitLabel}</span>
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </button>
+        </form>
+
+        <!-- Inline Success State -->
+        <div
+          id="audit-success"
+          class="hidden flex-col items-start gap-4 p-6 rounded-md bg-emerald-container text-on-emerald-container"
+        >
+          <div class="flex items-center gap-2">
+            <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+              <polyline points="22 4 12 14.01 9 11.01"></polyline>
+            </svg>
+            <span class="font-headline text-title-md">Audit Request Received</span>
+          </div>
+          <p id="audit-success-msg" class="font-body text-body-md">
+            We're recording your 5-minute video audit now and will email your link within 24 hours.
+          </p>
+          <button
+            type="button"
+            id="audit-reset-btn"
+            class="px-4 py-2 rounded bg-on-emerald-container text-emerald-container font-label text-label-sm hover:opacity-90 transition-opacity cursor-pointer"
+          >
+            Submit Another Request
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const form = document.getElementById('audit-request-form') as HTMLFormElement | null;
+  const submitBtn = document.getElementById('audit-submit-btn') as HTMLButtonElement | null;
+  const submitLabel = document.getElementById('audit-submit-label');
+  const errorBox = document.getElementById('audit-error');
+  const errorMsg = document.getElementById('audit-error-msg');
+  const successBox = document.getElementById('audit-success');
+  const successMsg = document.getElementById('audit-success-msg');
+  const resetBtn = document.getElementById('audit-reset-btn');
+
+  if (form && submitBtn && submitLabel && errorBox && errorMsg && successBox && successMsg) {
+    const defaultLabel = submitLabel.textContent ?? 'Get My Free 5-Min Video Audit';
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+
+      errorBox.classList.add('hidden');
+      errorBox.classList.remove('flex');
+      submitBtn.disabled = true;
+      submitLabel.textContent = 'Sending Request...';
+
+      const formData = new FormData(form);
+      const name = String(formData.get('fullName') ?? '').trim();
+      const business = String(formData.get('businessName') ?? '').trim();
+
+      try {
+        const response = await fetch(form.action, {
+          method: 'POST',
+          body: formData,
+          headers: {
+            Accept: 'application/json',
+          },
+        });
+
+        if (response.ok) {
+          form.classList.add('hidden');
+          successBox.classList.remove('hidden');
+          successBox.classList.add('flex');
+          successMsg.textContent = `Thanks, ${name}! We're recording the 5-minute speed, Google Maps, and AI audit for ${business} and will send it to your inbox within 24 hours.`;
+          form.reset();
+        } else {
+          const payload = await response.json().catch(() => null);
+          const serverError = payload?.errors?.map((e: { message?: string }) => e.message).filter(Boolean).join(', ');
+          errorMsg.textContent = serverError || 'Submission failed. Please verify your Formspree ID or try again shortly.';
+          errorBox.classList.remove('hidden');
+          errorBox.classList.add('flex');
+        }
+      } catch {
+        errorMsg.textContent = 'Network error while sending your request. Please check your connection and try again.';
+        errorBox.classList.remove('hidden');
+        errorBox.classList.add('flex');
+      } finally {
+        submitBtn.disabled = false;
+        submitLabel.textContent = defaultLabel;
+      }
+    });
+
+    resetBtn?.addEventListener('click', () => {
+      successBox.classList.add('hidden');
+      successBox.classList.remove('flex');
+      form.classList.remove('hidden');
+    });
+  }
+</script>
