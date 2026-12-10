@@ -1,34 +1,48 @@
 @import "tailwindcss";
 
 @theme {
-  /* Stitch Color Tokens */
-  --color-primary: #4F46E5;
+  /* Arch Twilight & Multi-Accent Color Tokens */
+  --color-primary: #434EE6;
   --color-on-primary: #FFFFFF;
-  --color-primary-hover: #4338CA;
-  --color-primary-container: #E2DFFF;
-  --color-on-primary-container: #0F0069;
+  --color-primary-hover: #373FC7;
+  --color-primary-container: #E0E7FF;
+  --color-on-primary-container: #1E1B78;
 
   --color-emerald-roi: #10B981;
   --color-on-emerald-roi: #002113;
-  --color-emerald-text: #006C49;
-  --color-emerald-container: #BEFFDB;
-  --color-on-emerald-container: #002113;
+  --color-emerald-text: #047857;
+  --color-emerald-container: #D1FAE5;
+  --color-on-emerald-container: #064E3B;
 
-  --color-obsidian: #0B0F19;
+  --color-amber-accent: #D97706;
+  --color-amber-bright: #F59E0B;
+  --color-amber-container: #FEF3C7;
+  --color-on-amber-container: #78350F;
+
+  --color-sky-accent: #0284C7;
+  --color-sky-container: #E0F2FE;
+  --color-on-sky-container: #0C4A6E;
+
+  --color-obsidian: #0D1529;
   --color-on-obsidian: #F8FAFC;
-  --color-slate-dark: #111827;
+  --color-slate-dark: #14203B;
   --color-on-slate-dark: #F8FAFC;
-  --color-slate-elevated: #1E293B;
+  --color-slate-elevated: #1E2D50;
   --color-on-slate-elevated: #E2E8F0;
-  --color-dark-muted: #C0C6DB;
-  --color-dark-border: #293040;
+  --color-dark-muted: #CBD5E8;
+  --color-dark-border: #283A61;
+
+  --color-section-sky: #EAF1FB;
+  --color-section-amber: #FDF6EB;
+  --color-section-mint: #EAF7F3;
+  --color-section-indigo: #EEF0FA;
 
   --color-light-canvas: #F8FAFC;
-  --color-on-light-canvas: #0B0F19;
+  --color-on-light-canvas: #0D1529;
   --color-light-surface: #FFFFFF;
-  --color-on-light-surface: #0B0F19;
+  --color-on-light-surface: #0D1529;
   --color-light-muted: #404758;
-  --color-light-border: #DCE2F7;
+  --color-light-border: #D4DEEE;
 
   --color-error: #BA1A1A;
   --color-on-error: #FFFFFF;

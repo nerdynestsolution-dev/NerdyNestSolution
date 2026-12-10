@@ -4,28 +4,48 @@ import siteConfig from '../data/siteConfig.json';
 const { hero } = siteConfig;
 ---
 
-<section class="bg-obsidian text-on-obsidian border-b border-dark-border py-16 md:py-20">
-  <div class="max-w-7xl mx-auto px-6 flex flex-col gap-12">
+<section class="relative overflow-hidden bg-obsidian text-on-obsidian border-b border-dark-border py-16 md:py-24">
+  <!-- St. Louis Gateway Arch Twilight Background Photo & Scrim -->
+  <img
+    src="/images/stl-arch-hero.jpg"
+    alt=""
+    aria-hidden="true"
+    width="1920"
+    height="1234"
+    fetchpriority="high"
+    decoding="async"
+    class="absolute inset-0 w-full h-full object-cover object-center opacity-55"
+  />
+  <div
+    aria-hidden="true"
+    class="absolute inset-0 bg-gradient-to-r from-[#0B1328]/90 via-[#0F1B38]/74 to-[#0D1529]/62"
+  ></div>
+  <div
+    aria-hidden="true"
+    class="absolute inset-0 bg-gradient-to-t from-[#0B1328]/92 via-transparent to-[#0B1328]/55"
+  ></div>
+
+  <div class="relative z-10 max-w-7xl mx-auto px-6 flex flex-col gap-12">
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
       <!-- Hero Copy & Dual CTAs -->
       <div class="lg:col-span-7 flex flex-col items-start gap-6">
-        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-dark border border-dark-border">
-          <span class="w-2 h-2 rounded-full bg-emerald-roi shrink-0" aria-hidden="true"></span>
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-obsidian/70 backdrop-blur-sm border border-white/15">
+          <span class="w-2 h-2 rounded-full bg-amber-bright shrink-0" aria-hidden="true"></span>
           <span class="font-mono text-mono-badge text-dark-muted">{hero.eyebrow}</span>
         </div>
 
-        <h1 class="font-display text-display-xl-mobile md:text-display-xl text-on-obsidian text-balance">
+        <h1 class="font-display text-display-xl-mobile md:text-display-xl text-on-obsidian text-balance drop-shadow-sm">
           {hero.headline}
         </h1>
 
-        <p class="font-body text-body-lg text-dark-muted max-w-prose text-pretty">
+        <p class="font-body text-body-lg text-on-slate-elevated max-w-prose text-pretty">
           {hero.subheadline}
         </p>
 
         <div class="flex flex-wrap items-center gap-4 pt-2">
           <a
             href={hero.primaryCta.href}
-            class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded bg-primary text-on-primary hover:bg-primary-hover transition-colors duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded bg-primary text-on-primary hover:bg-primary-hover shadow-lg shadow-primary/25 transition-colors duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
           >
             <span class="font-label text-label-lg">{hero.primaryCta.label}</span>
             <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -36,7 +56,7 @@ const { hero } = siteConfig;
 
           <a
             href={hero.secondaryCta.href}
-            class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded bg-slate-dark text-on-slate-dark border border-dark-border hover:border-primary transition-colors duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded bg-obsidian/70 backdrop-blur-sm text-on-obsidian border border-amber-bright/55 hover:bg-amber-bright hover:text-obsidian transition-colors duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-bright"
           >
             <span class="font-label text-label-lg">{hero.secondaryCta.label}</span>
           </a>
@@ -45,10 +65,10 @@ const { hero } = siteConfig;
 
       <!-- Studio Telemetry Panel -->
       <div class="lg:col-span-5">
-        <div class="bg-slate-dark border border-dark-border rounded-lg p-6 flex flex-col gap-5">
-          <div class="flex items-center justify-between border-b border-dark-border pb-4">
+        <div class="bg-slate-dark/82 backdrop-blur-md border border-white/15 rounded-lg p-6 flex flex-col gap-5 shadow-2xl">
+          <div class="flex items-center justify-between border-b border-white/10 pb-4">
             <div class="flex items-center gap-2">
-              <svg class="w-5 h-5 text-emerald-roi shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <svg class="w-5 h-5 text-amber-bright shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M12 14l4-4"></path>
                 <path d="M3.34 19a10 10 0 1 1 17.32 0"></path>
               </svg>
@@ -60,26 +80,26 @@ const { hero } = siteConfig;
           </div>
 
           <div class="grid grid-cols-2 gap-4">
-            <div class="bg-obsidian border border-dark-border rounded-md p-4 flex flex-col gap-1">
+            <div class="bg-obsidian/80 border border-white/10 rounded-md p-4 flex flex-col gap-1">
               <span class="font-body text-body-sm text-dark-muted">{hero.telemetry.mobileSpeedLabel}</span>
               <span class="font-mono text-mono-metric text-emerald-roi tabular-nums">{hero.telemetry.mobileSpeedValue}</span>
               <span class="font-mono text-mono-badge text-dark-muted">{hero.telemetry.mobileSpeedSub}</span>
             </div>
-            <div class="bg-obsidian border border-dark-border rounded-md p-4 flex flex-col gap-1">
+            <div class="bg-obsidian/80 border border-white/10 rounded-md p-4 flex flex-col gap-1">
               <span class="font-body text-body-sm text-dark-muted">{hero.telemetry.mapPackLabel}</span>
-              <span class="font-mono text-mono-metric text-on-obsidian tabular-nums">{hero.telemetry.mapPackValue}</span>
+              <span class="font-mono text-mono-metric text-amber-bright tabular-nums">{hero.telemetry.mapPackValue}</span>
               <span class="font-mono text-mono-badge text-dark-muted">{hero.telemetry.mapPackSub}</span>
             </div>
           </div>
 
-          <div class="bg-obsidian border border-dark-border rounded-md p-4 flex flex-col gap-3">
+          <div class="bg-obsidian/80 border border-white/10 rounded-md p-4 flex flex-col gap-3">
             <div class="flex items-center justify-between">
               <span class="font-label text-label-sm text-dark-muted">{hero.telemetry.aiStatusLabel}</span>
               <span class="font-mono text-mono-badge text-emerald-roi">{hero.telemetry.aiStatusValue}</span>
             </div>
             <div class="flex items-center justify-between text-body-sm">
               <span class="text-dark-muted">{hero.telemetry.missedCallLabel}</span>
-              <span class="font-mono text-mono-badge text-on-obsidian tabular-nums">{hero.telemetry.missedCallValue}</span>
+              <span class="font-mono text-mono-badge text-amber-bright tabular-nums">{hero.telemetry.missedCallValue}</span>
             </div>
             <div class="flex items-center justify-between text-body-sm">
               <span class="text-dark-muted">{hero.telemetry.feeLabel}</span>
@@ -91,28 +111,28 @@ const { hero } = siteConfig;
     </div>
 
     <!-- Trust Metrics Bar -->
-    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 pt-6 border-t border-dark-border">
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 pt-6 border-t border-white/15">
       {hero.trustMetrics.map((metric) => (
-        <div class="bg-slate-dark border border-dark-border rounded-md px-4 py-3.5 flex items-center gap-3">
+        <div class="bg-obsidian/75 backdrop-blur-sm border border-white/15 rounded-md px-4 py-3.5 flex items-center gap-3">
           {metric.icon === 'bolt' && (
             <svg class="w-5 h-5 text-emerald-roi shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
             </svg>
           )}
           {metric.icon === 'schedule' && (
-            <svg class="w-5 h-5 text-emerald-roi shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <svg class="w-5 h-5 text-amber-bright shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <circle cx="12" cy="12" r="10"></circle>
               <polyline points="12 6 12 12 16 14"></polyline>
             </svg>
           )}
           {metric.icon === 'code_off' && (
-            <svg class="w-5 h-5 text-emerald-roi shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <svg class="w-5 h-5 text-sky-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <polyline points="16 18 22 12 16 6"></polyline>
               <polyline points="8 6 2 12 8 18"></polyline>
             </svg>
           )}
           {metric.icon === 'location_on' && (
-            <svg class="w-5 h-5 text-emerald-roi shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <svg class="w-5 h-5 text-amber-bright shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
               <circle cx="12" cy="10" r="3"></circle>
             </svg>

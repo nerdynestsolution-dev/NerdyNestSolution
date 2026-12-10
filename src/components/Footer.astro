@@ -5,19 +5,21 @@ const { brand, navigation, footer } = siteConfig;
 const currentYear = new Date().getFullYear();
 ---
 
-<footer class="bg-obsidian text-on-obsidian border-t border-dark-border py-12">
-  <div class="max-w-7xl mx-auto px-6 flex flex-col gap-8">
+<footer class="bg-[#080E1C] text-on-obsidian">
+  <div class="h-1 w-full bg-gradient-to-r from-primary via-emerald-roi to-amber-bright" aria-hidden="true"></div>
+
+  <div class="max-w-7xl mx-auto px-6 py-12 flex flex-col gap-8">
     <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
       <div class="flex flex-col gap-2.5">
         <div class="flex flex-wrap items-center gap-3">
           <svg width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-            <rect width="32" height="32" rx="8" fill="#111827" stroke="#293040" stroke-width="1"></rect>
-            <path d="M16 6L24.66 11V21L16 26L7.34 21V11L16 6Z" stroke="#4F46E5" stroke-width="1.75" stroke-linejoin="round"></path>
+            <rect width="32" height="32" rx="8" fill="#14203B" stroke="#283A61" stroke-width="1"></rect>
+            <path d="M16 6L24.66 11V21L16 26L7.34 21V11L16 6Z" stroke="#434EE6" stroke-width="1.75" stroke-linejoin="round"></path>
             <path d="M16 10.5L20.76 13.25V18.75L16 21.5L11.24 18.75V13.25L16 10.5Z" stroke="#10B981" stroke-width="1.5" stroke-linejoin="round"></path>
-            <circle cx="16" cy="16" r="2.25" fill="#F8FAFC"></circle>
+            <circle cx="16" cy="16" r="2.25" fill="#F59E0B"></circle>
           </svg>
           <span class="font-headline text-title-md text-on-obsidian">{brand.name}</span>
-          <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-slate-dark border border-dark-border font-mono text-mono-badge text-emerald-roi">
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-slate-dark border border-dark-border font-mono text-mono-badge text-amber-bright">
             <span class="w-1.5 h-1.5 rounded-full bg-emerald-roi" aria-hidden="true"></span>
             {footer.badge}
           </span>
@@ -33,7 +35,7 @@ const currentYear = new Date().getFullYear();
             {link.label}
           </a>
         ))}
-        <a href={navigation.cta.href} class="text-emerald-roi hover:underline font-label">
+        <a href={navigation.cta.href} class="text-amber-bright hover:underline font-label">
           {navigation.cta.label}
         </a>
       </nav>
@@ -51,7 +53,20 @@ const currentYear = new Date().getFullYear();
           {brand.domain}
         </a>
       </div>
-      <p>© {currentYear} {footer.copyright}</p>
+      <div class="flex flex-wrap items-center gap-4 text-body-sm">
+        <span>
+          St. Louis skyline photo:{' '}
+          <a
+            href="https://commons.wikimedia.org/wiki/File:St_Louis_night_expblend.jpg"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="underline hover:text-on-obsidian"
+          >
+            Daniel Schwen (CC BY-SA 4.0)
+          </a>
+        </span>
+        <span>© {currentYear} {footer.copyright}</span>
+      </div>
     </div>
   </div>
 </footer>

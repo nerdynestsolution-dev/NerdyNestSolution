@@ -5,35 +5,46 @@ const { brand, processSteps, auditForm } = siteConfig;
 const formspreeAction = `https://formspree.io/f/${brand.formspreeId}`;
 ---
 
-<section id="process" class="bg-light-surface text-on-light-surface py-16 md:py-20">
-  <div class="max-w-7xl mx-auto px-6 flex flex-col gap-14">
-    <!-- 3-Step Process -->
-    <div class="flex flex-col gap-8">
-      <div class="flex flex-col gap-2 max-w-2xl">
-        <span class="font-mono text-mono-badge text-primary uppercase">{processSteps.eyebrow}</span>
-        <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-light-surface text-balance">
-          {processSteps.headline}
-        </h2>
-      </div>
+<section id="process" class="bg-section-indigo text-on-light-surface py-16 md:py-20 border-b border-[#D5DAF2]">
+  <div class="max-w-7xl mx-auto px-6 flex flex-col gap-8">
+    <div class="flex flex-col gap-2 max-w-2xl">
+      <span class="font-mono text-mono-badge text-primary uppercase">{processSteps.eyebrow}</span>
+      <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-light-surface text-balance">
+        {processSteps.headline}
+      </h2>
+    </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        {processSteps.steps.map((step) => (
-          <div class="bg-light-canvas border border-light-border rounded-lg p-6 flex flex-col gap-3">
-            <span class="font-mono text-mono-badge text-primary">{step.number}</span>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      {processSteps.steps.map((step, idx) => {
+        const stepBorder = idx === 0
+          ? 'border-t-4 border-t-primary'
+          : idx === 1
+            ? 'border-t-4 border-t-emerald-roi'
+            : 'border-t-4 border-t-amber-bright';
+        const stepPill = idx === 0
+          ? 'bg-primary-container text-on-primary-container'
+          : idx === 1
+            ? 'bg-emerald-container text-on-emerald-container'
+            : 'bg-amber-container text-on-amber-container';
+        return (
+          <div class={`bg-light-surface border border-light-border ${stepBorder} rounded-lg p-6 shadow-sm flex flex-col gap-3`}>
+            <span class={`inline-flex self-start px-2.5 py-0.5 rounded-full font-mono text-mono-badge ${stepPill}`}>
+              {step.number}
+            </span>
             <h3 class="font-headline text-title-lg text-on-light-surface">{step.title}</h3>
             <p class="font-body text-body-md text-light-muted">{step.description}</p>
           </div>
-        ))}
-      </div>
+        );
+      })}
     </div>
+  </div>
+</section>
 
-    <!-- Free 5-Minute Website & Google Maps Audit Form -->
-    <div
-      id="audit"
-      class="bg-obsidian text-on-obsidian border border-dark-border rounded-xl p-6 md:p-10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start"
-    >
+<!-- Free 5-Minute Website & Google Maps Audit Form -->
+<section id="audit" class="bg-gradient-to-br from-[#0F1A34] via-[#142244] to-[#1D2442] text-on-obsidian py-16 md:py-20 border-b border-dark-border">
+  <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
       <div class="lg:col-span-5 flex flex-col gap-5">
-        <span class="inline-flex self-start px-3 py-1 rounded-full bg-slate-dark border border-dark-border font-mono text-mono-badge text-emerald-roi">
+        <span class="inline-flex self-start px-3 py-1 rounded-full bg-amber-bright/15 border border-amber-bright/40 font-mono text-mono-badge text-amber-300">
           {auditForm.badge}
         </span>
         <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-obsidian text-balance">
@@ -55,7 +66,7 @@ const formspreeAction = `https://formspree.io/f/${brand.formspreeId}`;
         </div>
       </div>
 
-      <div class="lg:col-span-7 bg-light-surface text-on-light-surface rounded-lg p-6 md:p-8">
+      <div class="lg:col-span-7 bg-light-surface text-on-light-surface rounded-lg p-6 md:p-8 shadow-xl">
         <form
           id="audit-request-form"
           action={formspreeAction}
@@ -215,7 +226,6 @@ const formspreeAction = `https://formspree.io/f/${brand.formspreeId}`;
           </button>
         </div>
       </div>
-    </div>
   </div>
 </section>
 
