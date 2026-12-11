@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import siteConfig from '../data/siteConfig.json';
+import AIChatWidget from '../components/AIChatWidget.astro';
 
 interface Props {
   title?: string;
@@ -74,5 +75,6 @@ const jsonLd = {
     <div class="min-h-screen flex flex-col">
       <slot />
     </div>
+    <AIChatWidget />
   </body>
 </html>

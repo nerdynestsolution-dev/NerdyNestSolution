@@ -1,0 +1,12 @@
+# Local Wrangler / Cloudflare Pages Functions development secrets
+# Copy this file to .dev.vars (which is gitignored) and fill in real values.
+# Never commit .dev.vars to Git.
+
+# Google Gemini API key (https://aistudio.google.com/apikey)
+GEMINI_API_KEY="your_google_gemini_api_key"
+
+# Cloudflare Turnstile secret key (server-side verification)
+TURNSTILE_SECRET_KEY="your_cloudflare_turnstile_secret_key"
+
+# Cloudflare Turnstile site key (client-side widget, exposed at build time by Astro)
+PUBLIC_TURNSTILE_SITE_KEY="your_cloudflare_turnstile_site_key"

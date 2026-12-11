@@ -9,6 +9,7 @@ dist/
 .astro/
 
 # Environment & OS files
+.dev.vars
 .env
 .env.*
 *.log

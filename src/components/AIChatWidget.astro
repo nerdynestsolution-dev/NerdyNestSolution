@@ -1,0 +1,465 @@
+---
+const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
+
+const starterChips = [
+  'How much does a website cost?',
+  'How can AI help my local business?',
+  'What is the Free 5-Min Audit?',
+];
+---
+
+<div id="nn-chat-root" class="fixed bottom-5 right-5 z-50 flex flex-col items-end gap-3">
+  <!-- Chat Drawer -->
+  <section
+    id="nn-chat-drawer"
+    role="dialog"
+    aria-label="Nerdy Nest AI Assistant"
+    aria-hidden="true"
+    class="hidden w-[calc(100vw-2.5rem)] max-w-sm rounded-xl bg-[#0B0F19] text-on-obsidian border border-[#283A61] shadow-2xl overflow-hidden flex-col"
+  >
+    <!-- Header -->
+    <div class="bg-[#111827] px-4 py-3.5 border-b border-[#283A61] flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <span class="w-2.5 h-2.5 rounded-full bg-[#10B981] shrink-0" aria-hidden="true"></span>
+        <div class="flex flex-col min-w-0">
+          <span class="font-headline text-title-md text-on-obsidian leading-tight truncate">
+            Nerdy Nest AI
+          </span>
+          <span id="nn-chat-remaining" class="font-mono text-[11px] text-[#10B981] tabular-nums">
+            15 messages remaining today
+          </span>
+        </div>
+      </div>
+
+      <button
+        type="button"
+        id="nn-chat-close"
+        aria-label="Close AI chat"
+        class="inline-flex items-center justify-center w-8 h-8 rounded bg-[#0B0F19] border border-[#283A61] text-dark-muted hover:text-on-obsidian hover:border-[#4F46E5] transition-colors cursor-pointer"
+      >
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Transcript -->
+    <div
+      id="nn-chat-messages"
+      aria-live="polite"
+      class="p-4 h-72 overflow-y-auto flex flex-col gap-3 bg-[#0B0F19]"
+    >
+      <div class="flex items-start gap-2.5 max-w-[92%]">
+        <span class="px-2 py-0.5 rounded bg-[#D1FAE5] text-[#064E3B] font-mono text-[11px] font-bold shrink-0 mt-0.5">
+          AI
+        </span>
+        <div class="bg-[#111827] border border-[#283A61] rounded-md px-3.5 py-2.5 font-body text-body-sm text-on-slate-dark">
+          Hi! I'm the Nerdy Nest AI Assistant. Ask me about our sub-second St. Louis websites, Local SEO, AI receptionists, or ballpark pricing.
+        </div>
+      </div>
+    </div>
+
+    <!-- Starter Chips -->
+    <div id="nn-chat-chips" class="px-4 py-2.5 bg-[#111827]/70 border-t border-[#283A61] flex flex-wrap gap-1.5">
+      {starterChips.map((chip) => (
+        <button
+          type="button"
+          data-nn-starter-chip={chip}
+          class="px-2.5 py-1 rounded bg-[#0B0F19] border border-[#283A61] text-dark-muted hover:text-on-obsidian hover:border-[#4F46E5] font-body text-[12px] text-left transition-colors cursor-pointer"
+        >
+          {chip}
+        </button>
+      ))}
+    </div>
+
+    <!-- Input Form -->
+    <form id="nn-chat-form" class="p-3.5 bg-[#111827] border-t border-[#283A61] flex flex-col gap-2">
+      <!-- Honeypot field (hidden from real users) -->
+      <div class="hidden" aria-hidden="true">
+        <label for="nn-honeypot">Website URL</label>
+        <input
+          id="nn-honeypot"
+          name="website_url"
+          type="text"
+          tabindex="-1"
+          autocomplete="off"
+          aria-hidden="true"
+        />
+      </div>
+
+      <!-- Invisible / Interaction-Only Turnstile Container -->
+      <div id="nn-turnstile-container" data-sitekey={turnstileSiteKey} class="min-h-0"></div>
+
+      <div class="flex items-center gap-2">
+        <label for="nn-chat-input" class="sr-only">Ask Nerdy Nest AI a question</label>
+        <input
+          id="nn-chat-input"
+          type="text"
+          maxlength="400"
+          placeholder="Ask about websites, SEO, or AI..."
+          class="flex-1 min-w-0 px-3 py-2.5 rounded bg-[#0B0F19] text-on-obsidian border border-[#283A61] placeholder:text-dark-muted focus:border-[#4F46E5] focus:ring-2 focus:ring-[#4F46E5]/30 focus:outline-none text-body-sm"
+        />
+        <button
+          type="submit"
+          id="nn-chat-send"
+          aria-label="Send message"
+          class="inline-flex items-center justify-center w-10 h-10 rounded bg-[#4F46E5] text-white hover:bg-[#4338CA] disabled:opacity-50 disabled:cursor-not-allowed transition-colors shrink-0 cursor-pointer"
+        >
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="22" y1="2" x2="11" y2="13"></line>
+            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+          </svg>
+        </button>
+      </div>
+
+      <div class="flex items-center justify-between text-[11px] font-mono text-dark-muted">
+        <span id="nn-char-counter" class="tabular-nums">0/400</span>
+        <a href="#audit" id="nn-chat-audit-link" class="text-[#10B981] hover:underline">
+          Need a video audit? →
+        </a>
+      </div>
+    </form>
+  </section>
+
+  <!-- Floating Bottom-Right Launcher Button -->
+  <button
+    type="button"
+    id="nn-chat-launcher"
+    aria-expanded="false"
+    aria-controls="nn-chat-drawer"
+    class="inline-flex items-center gap-2.5 px-4 py-3 rounded-full bg-[#4F46E5] text-white hover:bg-[#4338CA] border border-white/15 shadow-xl shadow-[#4F46E5]/30 transition-all duration-150 ease-out cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4F46E5] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B0F19]"
+  >
+    <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+    </svg>
+    <span class="font-label text-label-lg whitespace-nowrap">Ask AI</span>
+  </button>
+</div>
+
+<script>
+  type TurnstileApi = {
+    render: (
+      container: HTMLElement,
+      options: {
+        sitekey: string;
+        action?: string;
+        appearance?: 'always' | 'execute' | 'interaction-only';
+        theme?: 'light' | 'dark' | 'auto';
+        callback?: (token: string) => void;
+        'expired-callback'?: () => void;
+        'error-callback'?: () => void;
+      }
+    ) => string;
+    reset: (widgetId: string) => void;
+    getResponse: (widgetId: string) => string | undefined;
+  };
+
+  type HistoryTurn = {
+    role: 'user' | 'model';
+    text: string;
+  };
+
+  const turnstileWin = window as Window & { turnstile?: TurnstileApi };
+
+  const launcher = document.getElementById('nn-chat-launcher') as HTMLButtonElement | null;
+  const drawer = document.getElementById('nn-chat-drawer') as HTMLElement | null;
+  const closeBtn = document.getElementById('nn-chat-close') as HTMLButtonElement | null;
+  const messagesEl = document.getElementById('nn-chat-messages') as HTMLElement | null;
+  const form = document.getElementById('nn-chat-form') as HTMLFormElement | null;
+  const input = document.getElementById('nn-chat-input') as HTMLInputElement | null;
+  const sendBtn = document.getElementById('nn-chat-send') as HTMLButtonElement | null;
+  const charCounter = document.getElementById('nn-char-counter') as HTMLElement | null;
+  const remainingEl = document.getElementById('nn-chat-remaining') as HTMLElement | null;
+  const honeypot = document.getElementById('nn-honeypot') as HTMLInputElement | null;
+  const turnstileContainer = document.getElementById('nn-turnstile-container') as HTMLElement | null;
+  const auditLink = document.getElementById('nn-chat-audit-link') as HTMLAnchorElement | null;
+  const starterButtons = document.querySelectorAll<HTMLButtonElement>('[data-nn-starter-chip]');
+
+  const DAILY_CAP = 15;
+  const STORAGE_KEY = 'nn_chat_quota_v1';
+
+  const getTodayKey = () => new Date().toISOString().slice(0, 10);
+
+  const loadRemaining = (): number => {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return DAILY_CAP;
+      const parsed = JSON.parse(raw) as { day?: string; remaining?: number };
+      if (parsed.day === getTodayKey() && typeof parsed.remaining === 'number') {
+        return Math.max(0, Math.min(DAILY_CAP, parsed.remaining));
+      }
+    } catch {
+      // Ignore storage errors
+    }
+    return DAILY_CAP;
+  };
+
+  const saveRemaining = (count: number) => {
+    const clamped = Math.max(0, Math.min(DAILY_CAP, count));
+    if (remainingEl) {
+      remainingEl.textContent = `${clamped} message${clamped === 1 ? '' : 's'} remaining today`;
+    }
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({ day: getTodayKey(), remaining: clamped }));
+    } catch {
+      // Ignore storage errors
+    }
+  };
+
+  let remainingToday = loadRemaining();
+  saveRemaining(remainingToday);
+
+  const history: HistoryTurn[] = [];
+  let isSending = false;
+  let turnstileLoaded = false;
+  let turnstileLoading = false;
+  let turnstileWidgetId: string | undefined;
+  let turnstileToken = '';
+
+  const renderTurnstileWidget = () => {
+    const sitekey = turnstileContainer?.dataset.sitekey?.trim() || '';
+    if (!sitekey || !turnstileContainer || !turnstileWin.turnstile || turnstileWidgetId !== undefined) {
+      return;
+    }
+    turnstileWidgetId = turnstileWin.turnstile.render(turnstileContainer, {
+      sitekey,
+      action: 'chat',
+      appearance: 'interaction-only',
+      theme: 'dark',
+      callback: (token: string) => {
+        turnstileToken = token;
+      },
+      'expired-callback': () => {
+        turnstileToken = '';
+      },
+      'error-callback': () => {
+        turnstileToken = '';
+      },
+    });
+  };
+
+  const lazyLoadTurnstile = () => {
+    const sitekey = turnstileContainer?.dataset.sitekey?.trim() || '';
+    if (!sitekey || turnstileLoaded || turnstileLoading) return;
+
+    if (turnstileWin.turnstile) {
+      turnstileLoaded = true;
+      renderTurnstileWidget();
+      return;
+    }
+
+    turnstileLoading = true;
+    const script = document.createElement('script');
+    script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+    script.async = true;
+    script.defer = true;
+    script.addEventListener(
+      'load',
+      () => {
+        turnstileLoaded = true;
+        turnstileLoading = false;
+        renderTurnstileWidget();
+      },
+      { once: true }
+    );
+    script.addEventListener(
+      'error',
+      () => {
+        turnstileLoading = false;
+      },
+      { once: true }
+    );
+    document.head.appendChild(script);
+  };
+
+  const setDrawerOpen = (open: boolean) => {
+    if (!drawer || !launcher) return;
+    drawer.classList.toggle('hidden', !open);
+    drawer.classList.toggle('flex', open);
+    drawer.setAttribute('aria-hidden', String(!open));
+    launcher.setAttribute('aria-expanded', String(open));
+    if (open) {
+      lazyLoadTurnstile();
+      input?.focus();
+    }
+  };
+
+  // Strict XSS-safe message rendering using textContent only
+  const appendMessage = (kind: 'user' | 'ai' | 'error' | 'typing', text: string): HTMLElement | null => {
+    if (!messagesEl) return null;
+
+    let wrapper: HTMLElement;
+    if (kind === 'user') {
+      wrapper = document.createElement('div');
+      wrapper.className = 'flex justify-end';
+      const bubble = document.createElement('div');
+      bubble.className = 'bg-[#4F46E5] text-white rounded-md px-3.5 py-2.5 font-body text-body-sm max-w-[85%] break-words';
+      bubble.textContent = text;
+      wrapper.appendChild(bubble);
+    } else if (kind === 'error') {
+      wrapper = document.createElement('div');
+      wrapper.className = 'bg-amber-container/15 border border-amber-bright/40 rounded-md px-3.5 py-2.5 font-body text-body-sm text-amber-200 break-words';
+      wrapper.textContent = text;
+    } else {
+      wrapper = document.createElement('div');
+      wrapper.className = 'flex items-start gap-2.5 max-w-[92%]';
+
+      const badge = document.createElement('span');
+      badge.className = 'px-2 py-0.5 rounded bg-[#D1FAE5] text-[#064E3B] font-mono text-[11px] font-bold shrink-0 mt-0.5';
+      badge.textContent = 'AI';
+
+      const bubble = document.createElement('div');
+      bubble.className =
+        kind === 'typing'
+          ? 'bg-[#111827] border border-[#283A61] rounded-md px-3.5 py-2.5 font-body text-body-sm text-dark-muted italic'
+          : 'bg-[#111827] border border-[#283A61] rounded-md px-3.5 py-2.5 font-body text-body-sm text-on-slate-dark break-words';
+      bubble.textContent = text;
+
+      wrapper.append(badge, bubble);
+    }
+
+    messagesEl.appendChild(wrapper);
+    messagesEl.scrollTop = messagesEl.scrollHeight;
+    return wrapper;
+  };
+
+  const updateCounter = () => {
+    if (!input || !charCounter) return;
+    charCounter.textContent = `${input.value.length}/400`;
+  };
+
+  const waitForTurnstileToken = async (): Promise<string> => {
+    const sitekey = turnstileContainer?.dataset.sitekey?.trim() || '';
+    if (!sitekey) return '';
+
+    if (turnstileWidgetId !== undefined && turnstileWin.turnstile) {
+      const existing = turnstileWin.turnstile.getResponse(turnstileWidgetId);
+      if (existing) return existing;
+    }
+
+    if (turnstileToken) return turnstileToken;
+
+    for (let i = 0; i < 12; i++) {
+      await new Promise((r) => window.setTimeout(r, 250));
+      if (turnstileToken) return turnstileToken;
+      if (turnstileWidgetId !== undefined && turnstileWin.turnstile) {
+        const t = turnstileWin.turnstile.getResponse(turnstileWidgetId);
+        if (t) return t;
+      }
+    }
+    return '';
+  };
+
+  const sendMessage = async (rawText: string) => {
+    const message = rawText.trim();
+    if (!message || isSending) return;
+    if (message.length < 2 || message.length > 400) {
+      appendMessage('error', 'Please enter between 2 and 400 characters.');
+      return;
+    }
+
+    isSending = true;
+    if (sendBtn) sendBtn.disabled = true;
+    if (input) {
+      input.value = '';
+      updateCounter();
+    }
+
+    appendMessage('user', message);
+    const typingNode = appendMessage('typing', 'Thinking...');
+
+    try {
+      const token = await waitForTurnstileToken();
+      const sitekey = turnstileContainer?.dataset.sitekey?.trim() || '';
+      if (sitekey && !token) {
+        typingNode?.remove();
+        appendMessage('error', 'Security verification is still loading—please try sending again in a second.');
+        return;
+      }
+
+      const res = await fetch('/api/chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          message,
+          history: history.slice(-6),
+          turnstileToken: token,
+          website_url: honeypot?.value || '',
+        }),
+      });
+
+      const data = (await res.json().catch(() => null)) as {
+        reply?: string;
+        error?: string;
+        remainingToday?: number;
+      } | null;
+
+      typingNode?.remove();
+
+      if (typeof data?.remainingToday === 'number') {
+        remainingToday = data.remainingToday;
+        saveRemaining(remainingToday);
+      }
+
+      if (res.status === 429) {
+        appendMessage(
+          'error',
+          data?.error ||
+            "You've reached the chat message limit for now. Please use our Free 5-Minute Audit form below or try again later!"
+        );
+        return;
+      }
+
+      if (!res.ok || !data?.reply) {
+        appendMessage(
+          'error',
+          data?.error || 'Could not reach the assistant right now. Please try the Free 5-Minute Audit form below.'
+        );
+        return;
+      }
+
+      appendMessage('ai', data.reply);
+      history.push({ role: 'user', text: message });
+      history.push({ role: 'model', text: data.reply });
+      if (history.length > 6) {
+        history.splice(0, history.length - 6);
+      }
+    } catch {
+      typingNode?.remove();
+      appendMessage(
+        'error',
+        'Network error while contacting Nerdy Nest AI. Please check your connection or use our Free 5-Minute Audit form.'
+      );
+    } finally {
+      isSending = false;
+      if (sendBtn) sendBtn.disabled = false;
+      turnstileToken = '';
+      if (turnstileWidgetId !== undefined && turnstileWin.turnstile) {
+        turnstileWin.turnstile.reset(turnstileWidgetId);
+      }
+      input?.focus();
+    }
+  };
+
+  launcher?.addEventListener('click', () => {
+    const isOpen = launcher.getAttribute('aria-expanded') === 'true';
+    setDrawerOpen(!isOpen);
+  });
+
+  closeBtn?.addEventListener('click', () => setDrawerOpen(false));
+  auditLink?.addEventListener('click', () => setDrawerOpen(false));
+  input?.addEventListener('input', updateCounter);
+
+  starterButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const prompt = btn.dataset.nnStarterChip || '';
+      if (prompt) void sendMessage(prompt);
+    });
+  });
+
+  form?.addEventListener('submit', (event) => {
+    event.preventDefault();
+    if (input) void sendMessage(input.value);
+  });
+</script>
