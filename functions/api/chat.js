@@ -35,6 +35,12 @@ const GLOBAL_DAILY_CAP = 200;
 const RATE_LIMIT_MSG =
   "You've reached the chat message limit for now. Please use our Free 5-Minute Audit form below or try again later!";
 
+const GEMINI_MODELS = [
+  'gemini-3.5-flash-lite',
+  'gemini-2.5-flash-lite',
+  'gemini-3.8-flash',
+];
+
 const OFF_TOPIC_REFUSAL =
   "I'm here specifically to help with Nerdy Nest Solution's high-speed websites, St. Louis Local SEO, and practical AI automation for businesses—ask me about pricing, timelines, or our Free 5-Minute Site Audit!";
 
@@ -207,6 +213,22 @@ function sanitizeHistory(rawHistory) {
 }
 
 export async function onRequestPost(context) {
+  try {
+    return await handleChatPost(context);
+  } catch (err) {
+    console.error('Unhandled chat worker error:', err instanceof Error ? err.message : 'unknown');
+    return jsonResponse(
+      {
+        error:
+          'Temporary assistant error. Please try again or use our Free 5-Minute Audit form below!',
+        code: 'internal_error',
+      },
+      500
+    );
+  }
+}
+
+async function handleChatPost(context) {
   const { request, env } = context;
 
   // 1. Method, Header & Payload Size Checks
@@ -312,13 +334,16 @@ export async function onRequestPost(context) {
     return jsonResponse({ error: RATE_LIMIT_MSG }, 429);
   }
 
-  // Record visitor cooldown and counts before downstream checks to prevent rapid replay floods
-  await Promise.all([
-    storePut(kv, cooldownKey, nowMs, 60),
-    storePut(kv, hourKeyName, hourCount + 1, 3600),
-    storePut(kv, dayKeyName, dayCount + 1, 86400),
-  ]);
-  const remainingToday = Math.max(0, MAX_PER_DAY - (dayCount + 1));
+  // Record short cooldown immediately to stop rapid replay floods; quota counters increment on handled replies
+  await storePut(kv, cooldownKey, nowMs, 60);
+
+  const recordVisitorUsage = async () => {
+    await Promise.all([
+      storePut(kv, hourKeyName, hourCount + 1, 3600),
+      storePut(kv, dayKeyName, dayCount + 1, 86400),
+    ]);
+    return Math.max(0, MAX_PER_DAY - (dayCount + 1));
+  };
 
   // 4. Input Sanitization & Prompt-Injection Defense
   if (typeof body.message !== 'string') {
@@ -334,6 +359,7 @@ export async function onRequestPost(context) {
   }
 
   if (INJECTION_OR_ABUSE_PATTERNS.some((pattern) => pattern.test(sanitizedMessage))) {
+    const remainingToday = await recordVisitorUsage();
     return jsonResponse({
       reply: OFF_TOPIC_REFUSAL,
       remainingToday,
@@ -346,15 +372,13 @@ export async function onRequestPost(context) {
       {
         error:
           'The AI chat service is temporarily unavailable. Please use our Free 5-Minute Audit form below!',
+        code: 'missing_api_key',
       },
       503
     );
   }
 
-  // Increment Global Daily Circuit Breaker right before Gemini API call
-  await storePut(kv, globalKeyName, globalCount + 1, 86400);
-
-  // 5. Gemini API Call (gemini-2.5-flash)
+  // 5. Gemini API Call with Active Free-Tier Fallback Chain
   const historyContents = sanitizeHistory(body.history);
   const contents = [
     ...historyContents,
@@ -364,61 +388,89 @@ export async function onRequestPost(context) {
     },
   ];
 
-  try {
-    const geminiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(
-      geminiApiKey
-    )}`;
+  const requestBody = JSON.stringify({
+    systemInstruction: {
+      parts: [{ text: SYSTEM_INSTRUCTION }],
+    },
+    contents,
+    generationConfig: {
+      maxOutputTokens: 400,
+    },
+  });
 
-    const geminiRes = await fetch(geminiUrl, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      signal: AbortSignal.timeout(15_000),
-      body: JSON.stringify({
-        systemInstruction: {
-          parts: [{ text: SYSTEM_INSTRUCTION }],
-        },
-        contents,
-        generationConfig: {
-          maxOutputTokens: 250,
-          temperature: 0.4,
-          topP: 0.9,
-        },
-      }),
-    });
+  let lastStatus = 503;
 
-    if (!geminiRes.ok) {
-      return jsonResponse(
-        {
-          error:
-            'Our AI assistant is briefly busy. Please try again in a moment or request your Free 5-Minute Audit below!',
+  for (const model of GEMINI_MODELS) {
+    try {
+      const geminiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`;
+
+      const geminiRes = await fetch(geminiUrl, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'x-goog-api-key': geminiApiKey,
         },
-        502
+        signal: AbortSignal.timeout(15_000),
+        body: requestBody,
+      });
+
+      if (!geminiRes.ok) {
+        lastStatus = geminiRes.status;
+        const errPayload = await geminiRes.json().catch(() => null);
+        const errStatusText = errPayload?.error?.status || 'HTTP_ERROR';
+        console.error(`Gemini upstream error (${model}): status=${geminiRes.status} code=${errStatusText}`);
+        if ([400, 403, 404, 429].includes(geminiRes.status) || geminiRes.status >= 500) {
+          continue;
+        }
+        break;
+      }
+
+      const geminiData = await geminiRes.json();
+      const replyParts = geminiData?.candidates?.[0]?.content?.parts;
+      const rawReply = Array.isArray(replyParts)
+        ? replyParts
+            .filter((p) => p?.thought !== true && typeof p?.text === 'string')
+            .map((p) => p.text)
+            .join('')
+            .trim()
+        : '';
+
+      const reply =
+        rawReply ||
+        "I can help answer questions about our fast St. Louis websites, Local SEO, or AI receptionists. You can also request a Free 5-Minute Site Audit right below!";
+
+      const [remainingToday] = await Promise.all([
+        recordVisitorUsage(),
+        storePut(kv, globalKeyName, globalCount + 1, 86400),
+      ]);
+
+      return jsonResponse({ reply, remainingToday });
+    } catch (err) {
+      lastStatus = 504;
+      console.error(
+        `Gemini fetch exception (${model}):`,
+        err instanceof Error ? err.name : 'unknown'
       );
     }
-
-    const geminiData = await geminiRes.json();
-    const replyParts = geminiData?.candidates?.[0]?.content?.parts;
-    const rawReply = Array.isArray(replyParts)
-      ? replyParts
-          .map((p) => (typeof p?.text === 'string' ? p.text : ''))
-          .join('')
-          .trim()
-      : '';
-
-    const reply =
-      rawReply ||
-      "I can help answer questions about our fast St. Louis websites, Local SEO, or AI receptionists. You can also request a Free 5-Minute Site Audit right below!";
-
-    return jsonResponse({ reply, remainingToday });
-  } catch {
-    return jsonResponse(
-      {
-        error:
-          'Unable to reach the AI assistant right now. Please try again or use our Free 5-Minute Audit form below!',
-      },
-      502
-    );
   }
+
+  let clientError =
+    'Our AI assistant is briefly busy. Please try again in a moment or request your Free 5-Minute Audit below!';
+  if (lastStatus === 429) {
+    clientError =
+      'Our AI assistant is experiencing high demand right now. Please try again in a minute or request your Free 5-Minute Audit below!';
+  } else if (lastStatus === 401 || lastStatus === 403) {
+    clientError =
+      'Our AI assistant is temporarily unavailable due to configuration. Please use our Free 5-Minute Audit form below!';
+  }
+
+  return jsonResponse(
+    {
+      error: clientError,
+      code: `gemini_${lastStatus}`,
+    },
+    503
+  );
 }
 
 export async function onRequest(context) {

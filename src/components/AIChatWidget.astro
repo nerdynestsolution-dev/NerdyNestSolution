@@ -225,7 +225,6 @@ const starterChips = [
     turnstileWidgetId = turnstileWin.turnstile.render(turnstileContainer, {
       sitekey,
       action: 'chat',
-      appearance: 'interaction-only',
       theme: 'dark',
       callback: (token: string) => {
         turnstileToken = token;
@@ -392,6 +391,7 @@ const starterChips = [
       const data = (await res.json().catch(() => null)) as {
         reply?: string;
         error?: string;
+        code?: string;
         remainingToday?: number;
       } | null;
 
@@ -412,6 +412,9 @@ const starterChips = [
       }
 
       if (!res.ok || !data?.reply) {
+        if (data?.code) {
+          console.warn('Nerdy Nest AI chat error:', res.status, data.code);
+        }
         appendMessage(
           'error',
           data?.error || 'Could not reach the assistant right now. Please try the Free 5-Minute Audit form below.'
