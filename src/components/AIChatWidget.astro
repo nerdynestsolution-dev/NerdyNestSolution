@@ -247,6 +247,7 @@ const starterChips = [
     drawer.setAttribute('aria-hidden', String(!open));
     launcher.setAttribute('aria-expanded', String(open));
     // Hide launcher on mobile while drawer is open so it doesn't crowd the bottom sheet
+    launcher.classList.toggle('inline-flex', !open);
     launcher.classList.toggle('hidden', open);
     launcher.classList.toggle('sm:inline-flex', open);
     if (open) {
