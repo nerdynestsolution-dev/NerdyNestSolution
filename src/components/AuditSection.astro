@@ -5,8 +5,8 @@ const { brand, processSteps, auditForm } = siteConfig;
 const formspreeAction = `https://formspree.io/f/${brand.formspreeId}`;
 ---
 
-<section id="process" class="bg-section-indigo text-on-light-surface py-16 md:py-20 border-b border-[#D5DAF2]">
-  <div class="max-w-7xl mx-auto px-6 flex flex-col gap-8">
+<section id="process" class="bg-section-indigo text-on-light-surface py-12 sm:py-16 md:py-20 border-b border-[#D5DAF2]">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col gap-8">
     <div class="flex flex-col gap-2 max-w-2xl">
       <span class="font-mono text-mono-badge text-primary uppercase">{processSteps.eyebrow}</span>
       <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-light-surface text-balance">
@@ -14,7 +14,7 @@ const formspreeAction = `https://formspree.io/f/${brand.formspreeId}`;
       </h2>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
       {processSteps.steps.map((step, idx) => {
         const stepBorder = idx === 0
           ? 'border-t-4 border-t-primary'
@@ -26,8 +26,9 @@ const formspreeAction = `https://formspree.io/f/${brand.formspreeId}`;
           : idx === 1
             ? 'bg-emerald-container text-on-emerald-container'
             : 'bg-amber-container text-on-amber-container';
+        const spanClass = idx === 2 ? 'sm:col-span-2 md:col-span-1' : '';
         return (
-          <div class={`bg-light-surface border border-light-border ${stepBorder} rounded-lg p-6 shadow-sm flex flex-col gap-3`}>
+          <div class={`bg-light-surface border border-light-border ${stepBorder} ${spanClass} rounded-lg p-5 sm:p-6 shadow-sm flex flex-col gap-3`}>
             <span class={`inline-flex self-start px-2.5 py-0.5 rounded-full font-mono text-mono-badge ${stepPill}`}>
               {step.number}
             </span>
@@ -41,8 +42,8 @@ const formspreeAction = `https://formspree.io/f/${brand.formspreeId}`;
 </section>
 
 <!-- Free 5-Minute Website & Google Maps Audit Form -->
-<section id="audit" class="bg-gradient-to-br from-[#0F1A34] via-[#142244] to-[#1D2442] text-on-obsidian py-16 md:py-20 border-b border-dark-border">
-  <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+<section id="audit" class="bg-gradient-to-br from-[#0F1A34] via-[#142244] to-[#1D2442] text-on-obsidian py-12 sm:py-16 md:py-20 border-b border-dark-border">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
       <div class="lg:col-span-5 flex flex-col gap-5">
         <span class="inline-flex self-start px-3 py-1 rounded-full bg-amber-bright/15 border border-amber-bright/40 font-mono text-mono-badge text-amber-300">
           {auditForm.badge}
@@ -66,7 +67,7 @@ const formspreeAction = `https://formspree.io/f/${brand.formspreeId}`;
         </div>
       </div>
 
-      <div class="lg:col-span-7 bg-light-surface text-on-light-surface rounded-lg p-6 md:p-8 shadow-xl">
+      <div class="lg:col-span-7 bg-light-surface text-on-light-surface rounded-lg p-5 sm:p-6 md:p-8 shadow-xl">
         <form
           id="audit-request-form"
           action={formspreeAction}
@@ -84,7 +85,7 @@ const formspreeAction = `https://formspree.io/f/${brand.formspreeId}`;
                 type="text"
                 required
                 placeholder="e.g., Jordan Miller"
-                class="w-full px-3.5 py-2.5 rounded bg-light-surface text-on-light-surface border border-light-border placeholder:text-light-muted focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
+                class="w-full min-h-[44px] px-3.5 py-2.5 rounded bg-light-surface text-on-light-surface border border-light-border placeholder:text-light-muted text-[16px] sm:text-body-md focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
               />
             </label>
 
@@ -95,8 +96,8 @@ const formspreeAction = `https://formspree.io/f/${brand.formspreeId}`;
                 name="businessName"
                 type="text"
                 required
-                placeholder="e.g., Midtown Bakehouse"
-                class="w-full px-3.5 py-2.5 rounded bg-light-surface text-on-light-surface border border-light-border placeholder:text-light-muted focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
+                placeholder="e.g., Local Artisan Bakehouse"
+                class="w-full min-h-[44px] px-3.5 py-2.5 rounded bg-light-surface text-on-light-surface border border-light-border placeholder:text-light-muted text-[16px] sm:text-body-md focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
               />
             </label>
           </div>
@@ -114,7 +115,7 @@ const formspreeAction = `https://formspree.io/f/${brand.formspreeId}`;
                 name="websiteUrl"
                 type="url"
                 placeholder="https://yourbusiness.com"
-                class="w-full pl-10 pr-3.5 py-2.5 rounded bg-light-surface text-on-light-surface border border-light-border placeholder:text-light-muted focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
+                class="w-full min-h-[44px] pl-10 pr-3.5 py-2.5 rounded bg-light-surface text-on-light-surface border border-light-border placeholder:text-light-muted text-[16px] sm:text-body-md focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
               />
             </div>
           </label>
@@ -129,7 +130,7 @@ const formspreeAction = `https://formspree.io/f/${brand.formspreeId}`;
                 required
                 inputmode="email"
                 placeholder="you@business.com"
-                class="w-full px-3.5 py-2.5 rounded bg-light-surface text-on-light-surface border border-light-border placeholder:text-light-muted focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
+                class="w-full min-h-[44px] px-3.5 py-2.5 rounded bg-light-surface text-on-light-surface border border-light-border placeholder:text-light-muted text-[16px] sm:text-body-md focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
               />
             </label>
 
@@ -141,7 +142,7 @@ const formspreeAction = `https://formspree.io/f/${brand.formspreeId}`;
                 type="tel"
                 inputmode="tel"
                 placeholder="(314) 555-0192"
-                class="w-full px-3.5 py-2.5 rounded bg-light-surface text-on-light-surface border border-light-border placeholder:text-light-muted focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
+                class="w-full min-h-[44px] px-3.5 py-2.5 rounded bg-light-surface text-on-light-surface border border-light-border placeholder:text-light-muted text-[16px] sm:text-body-md focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
               />
             </label>
           </div>
@@ -150,13 +151,13 @@ const formspreeAction = `https://formspree.io/f/${brand.formspreeId}`;
             <legend class="font-label text-label-lg text-on-light-surface mb-1">Primary Goal</legend>
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
               {auditForm.goals.map((goal, idx) => (
-                <label class="flex items-center gap-2.5 p-3 rounded border border-light-border bg-light-canvas cursor-pointer hover:border-primary transition-colors">
+                <label class="flex items-center gap-2.5 min-h-[48px] p-3 rounded border border-light-border bg-light-canvas cursor-pointer hover:border-primary transition-colors">
                   <input
                     type="checkbox"
                     name="primaryGoal"
                     value={goal}
                     checked={idx === 0}
-                    class="rounded border-light-border text-primary focus:ring-primary"
+                    class="w-4 h-4 rounded border-light-border text-primary focus:ring-primary shrink-0"
                   />
                   <span class="font-body text-body-sm text-on-light-surface">{goal}</span>
                 </label>
@@ -170,8 +171,8 @@ const formspreeAction = `https://formspree.io/f/${brand.formspreeId}`;
               id="audit-notes"
               name="notes"
               rows={3}
-              placeholder="Tell us about your current site, target neighborhoods, or which blueprint caught your eye..."
-              class="w-full px-3.5 py-2.5 rounded bg-light-surface text-on-light-surface border border-light-border placeholder:text-light-muted focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none resize-y"
+              placeholder="Tell us about your current site, service area, or which blueprint caught your eye..."
+              class="w-full px-3.5 py-2.5 rounded bg-light-surface text-on-light-surface border border-light-border placeholder:text-light-muted text-[16px] sm:text-body-md focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none resize-y"
             ></textarea>
           </label>
 
@@ -192,7 +193,7 @@ const formspreeAction = `https://formspree.io/f/${brand.formspreeId}`;
           <button
             type="submit"
             id="audit-submit-btn"
-            class="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded bg-primary text-on-primary hover:bg-primary-hover disabled:opacity-60 disabled:cursor-not-allowed transition-colors duration-150 ease-out cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            class="w-full min-h-[48px] inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded bg-primary text-on-primary hover:bg-primary-hover disabled:opacity-60 disabled:cursor-not-allowed transition-colors duration-150 ease-out cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
           >
             <span id="audit-submit-label" class="font-label text-label-lg whitespace-nowrap">{auditForm.submitLabel}</span>
             <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">

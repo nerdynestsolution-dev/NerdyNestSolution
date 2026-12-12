@@ -9,7 +9,7 @@ const initialMonthlySavings = Math.round(initialMonthlyVolume * (commission.defa
 const initialAnnualSavings = initialMonthlySavings * 12;
 ---
 
-<div id="roi-calculator" class="bg-slate-dark border border-dark-border rounded-lg p-6 md:p-8 flex flex-col justify-between gap-6">
+<div id="roi-calculator" class="bg-slate-dark border border-dark-border rounded-lg p-5 sm:p-6 md:p-8 flex flex-col justify-between gap-6">
   <div class="flex flex-col gap-6">
     <div class="flex flex-col gap-2 border-b border-dark-border pb-4">
       <div class="flex items-center gap-2.5">
@@ -41,15 +41,17 @@ const initialAnnualSavings = initialMonthlySavings * 12;
           {orders.default.toLocaleString()} / mo
         </span>
       </div>
-      <input
-        id="slider-orders"
-        type="range"
-        min={orders.min}
-        max={orders.max}
-        step={orders.step}
-        value={orders.default}
-        class="w-full h-2 bg-obsidian rounded-lg cursor-pointer"
-      />
+      <div class="py-1.5">
+        <input
+          id="slider-orders"
+          type="range"
+          min={orders.min}
+          max={orders.max}
+          step={orders.step}
+          value={orders.default}
+          class="w-full h-2.5 bg-obsidian rounded-lg cursor-pointer"
+        />
+      </div>
       <div class="flex justify-between font-mono text-mono-badge text-dark-muted">
         <span>{orders.min}</span>
         <span>{orders.max.toLocaleString()}</span>
@@ -66,15 +68,17 @@ const initialAnnualSavings = initialMonthlySavings * 12;
           ${orderValue.default}
         </span>
       </div>
-      <input
-        id="slider-order-value"
-        type="range"
-        min={orderValue.min}
-        max={orderValue.max}
-        step={orderValue.step}
-        value={orderValue.default}
-        class="w-full h-2 bg-obsidian rounded-lg cursor-pointer"
-      />
+      <div class="py-1.5">
+        <input
+          id="slider-order-value"
+          type="range"
+          min={orderValue.min}
+          max={orderValue.max}
+          step={orderValue.step}
+          value={orderValue.default}
+          class="w-full h-2.5 bg-obsidian rounded-lg cursor-pointer"
+        />
+      </div>
       <div class="flex justify-between font-mono text-mono-badge text-dark-muted">
         <span>${orderValue.min}</span>
         <span>${orderValue.max}</span>
@@ -91,15 +95,17 @@ const initialAnnualSavings = initialMonthlySavings * 12;
           {commission.default}%
         </span>
       </div>
-      <input
-        id="slider-commission"
-        type="range"
-        min={commission.min}
-        max={commission.max}
-        step={commission.step}
-        value={commission.default}
-        class="w-full h-2 bg-obsidian rounded-lg cursor-pointer"
-      />
+      <div class="py-1.5">
+        <input
+          id="slider-commission"
+          type="range"
+          min={commission.min}
+          max={commission.max}
+          step={commission.step}
+          value={commission.default}
+          class="w-full h-2.5 bg-obsidian rounded-lg cursor-pointer"
+        />
+      </div>
       <div class="flex justify-between font-mono text-mono-badge text-dark-muted">
         <span>{commission.min}%</span>
         <span>{commission.max}%</span>
@@ -109,23 +115,23 @@ const initialAnnualSavings = initialMonthlySavings * 12;
 
   <!-- Live Savings Output & Audit Pre-fill CTA -->
   <div class="flex flex-col gap-4">
-    <div class="bg-obsidian border border-dark-border rounded-lg p-5 flex flex-col gap-4">
+    <div class="bg-obsidian border border-dark-border rounded-lg p-4 sm:p-5 flex flex-col gap-4">
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div class="flex flex-col gap-1">
           <span class="font-label text-label-sm text-dark-muted uppercase">Monthly Savings</span>
-          <span id="roi-monthly" class="font-mono text-mono-metric text-emerald-roi tabular-nums">
+          <span id="roi-monthly" class="font-mono text-[24px] sm:text-mono-metric text-emerald-roi tabular-nums">
             ${initialMonthlySavings.toLocaleString()}/mo
           </span>
         </div>
         <div class="flex flex-col gap-1">
           <span class="font-label text-label-sm text-dark-muted uppercase">Annual Profit Kept</span>
-          <span id="roi-annual" class="font-mono text-mono-metric text-on-obsidian tabular-nums">
+          <span id="roi-annual" class="font-mono text-[24px] sm:text-mono-metric text-on-obsidian tabular-nums">
             ${initialAnnualSavings.toLocaleString()}/yr
           </span>
         </div>
       </div>
 
-      <div class="pt-3 border-t border-dark-border flex items-center justify-between text-body-sm">
+      <div class="pt-3 border-t border-dark-border flex flex-wrap items-center justify-between gap-2 text-body-sm">
         <span class="text-dark-muted">Direct monthly volume kept in-house</span>
         <span id="roi-volume" class="font-mono text-mono-badge text-emerald-roi tabular-nums">
           ${initialMonthlyVolume.toLocaleString()}/mo
@@ -136,7 +142,7 @@ const initialAnnualSavings = initialMonthlySavings * 12;
     <button
       type="button"
       id="btn-roi-prefill"
-      class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded bg-primary text-on-primary hover:bg-primary-hover transition-colors duration-150 ease-out cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+      class="w-full min-h-[48px] inline-flex items-center justify-center gap-2 px-5 py-3 rounded bg-primary text-on-primary hover:bg-primary-hover transition-colors duration-150 ease-out cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
     >
       <span class="font-label text-label-lg">{roiCalculator.ctaLabel}</span>
       <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">

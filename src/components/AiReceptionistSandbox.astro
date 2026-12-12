@@ -4,7 +4,7 @@ import siteConfig from '../data/siteConfig.json';
 const { aiSandbox } = siteConfig;
 ---
 
-<div id="ai-demo" class="bg-slate-dark border border-dark-border rounded-lg p-6 md:p-8 flex flex-col justify-between gap-5">
+<div id="ai-demo" class="bg-slate-dark border border-dark-border rounded-lg p-5 sm:p-6 md:p-8 flex flex-col justify-between gap-5">
   <div class="flex flex-col gap-4">
     <div class="flex flex-wrap items-center justify-between gap-3 border-b border-dark-border pb-4">
       <div class="flex items-center gap-2.5">
@@ -27,7 +27,7 @@ const { aiSandbox } = siteConfig;
           data-ai-mode-idx={idx}
           aria-pressed={idx === 0 ? 'true' : 'false'}
           class:list={[
-            'px-3 py-1.5 rounded font-label text-label-sm transition-colors duration-150 ease-out cursor-pointer',
+            'flex-1 sm:flex-none min-h-[40px] px-3 py-2 rounded font-label text-label-sm text-center whitespace-nowrap transition-colors duration-150 ease-out cursor-pointer',
             idx === 0
               ? 'bg-primary text-on-primary'
               : 'bg-obsidian text-dark-muted border border-dark-border hover:text-on-obsidian',
@@ -42,7 +42,7 @@ const { aiSandbox } = siteConfig;
     <div
       id="ai-chat-log"
       aria-live="polite"
-      class="bg-obsidian border border-dark-border rounded-md p-4 h-72 overflow-y-auto flex flex-col gap-3"
+      class="bg-obsidian border border-dark-border rounded-md p-3.5 sm:p-4 h-64 sm:h-72 overflow-y-auto overscroll-contain flex flex-col gap-3"
     >
       <!-- Hydrated safely by vanilla JS -->
     </div>
@@ -59,13 +59,13 @@ const { aiSandbox } = siteConfig;
       <input
         id="ai-chat-input"
         type="text"
-        placeholder="Type a customer question to test instant AI + lead capture..."
-        class="flex-1 min-w-0 px-3.5 py-2.5 rounded bg-obsidian text-on-obsidian border border-dark-border placeholder:text-dark-muted focus:border-primary focus:ring-2 focus:ring-primary/30 focus:outline-none text-body-sm"
+        placeholder="Ask a customer question to test AI + lead capture..."
+        class="flex-1 min-w-0 min-h-[44px] px-3.5 py-2.5 rounded bg-obsidian text-on-obsidian border border-dark-border placeholder:text-dark-muted focus:border-primary focus:ring-2 focus:ring-primary/30 focus:outline-none text-[16px] sm:text-body-sm"
       />
       <button
         type="submit"
         aria-label="Send message"
-        class="inline-flex items-center justify-center w-10 h-10 rounded bg-primary text-on-primary hover:bg-primary-hover transition-colors duration-150 shrink-0 cursor-pointer"
+        class="inline-flex items-center justify-center w-11 h-11 rounded bg-primary text-on-primary hover:bg-primary-hover transition-colors duration-150 shrink-0 cursor-pointer"
       >
         <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <line x1="22" y1="2" x2="11" y2="13"></line>
@@ -119,7 +119,7 @@ const { aiSandbox } = siteConfig;
         const wrapper = document.createElement('div');
         wrapper.className = 'flex justify-end';
         const bubble = document.createElement('div');
-        bubble.className = 'bg-primary text-on-primary rounded-md px-3.5 py-2.5 font-body text-body-sm max-w-[85%]';
+        bubble.className = 'bg-primary text-on-primary rounded-md px-3.5 py-2.5 font-body text-body-sm max-w-[85%] break-words';
         bubble.textContent = msg.text;
         wrapper.appendChild(bubble);
         return wrapper;
@@ -127,10 +127,10 @@ const { aiSandbox } = siteConfig;
 
       if (msg.role === 'capture') {
         const card = document.createElement('div');
-        card.className = 'flex items-center gap-2 px-3 py-2 rounded bg-emerald-container/15 border border-emerald-roi/40 font-mono text-mono-badge text-emerald-roi';
+        card.className = 'flex items-start gap-2 px-3 py-2 rounded bg-emerald-container/15 border border-emerald-roi/40 font-mono text-mono-badge text-emerald-roi break-words';
 
         const dot = document.createElement('span');
-        dot.className = 'w-2 h-2 rounded-full bg-emerald-roi shrink-0';
+        dot.className = 'w-2 h-2 rounded-full bg-emerald-roi shrink-0 mt-1';
         dot.setAttribute('aria-hidden', 'true');
 
         const label = document.createElement('span');
@@ -141,14 +141,14 @@ const { aiSandbox } = siteConfig;
       }
 
       const row = document.createElement('div');
-      row.className = 'flex items-start gap-2.5 max-w-[90%]';
+      row.className = 'flex items-start gap-2.5 max-w-[92%]';
 
       const badge = document.createElement('span');
       badge.className = 'px-2 py-0.5 rounded bg-emerald-container text-on-emerald-container font-mono text-mono-badge shrink-0 mt-0.5';
       badge.textContent = 'AI';
 
       const bubble = document.createElement('div');
-      bubble.className = 'bg-slate-dark border border-dark-border rounded-md px-3.5 py-2.5 font-body text-body-sm text-on-slate-dark';
+      bubble.className = 'bg-slate-dark border border-dark-border rounded-md px-3.5 py-2.5 font-body text-body-sm text-on-slate-dark break-words';
       bubble.textContent = msg.text;
 
       row.append(badge, bubble);
@@ -184,7 +184,7 @@ const { aiSandbox } = siteConfig;
       const buttons = mode.quickQuestions.map((question) => {
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = 'px-2.5 py-1.5 rounded bg-obsidian border border-dark-border text-dark-muted hover:text-on-obsidian hover:border-primary font-body text-body-sm text-left transition-colors cursor-pointer';
+        btn.className = 'min-h-[40px] px-3 py-2 rounded bg-obsidian border border-dark-border text-dark-muted hover:text-on-obsidian hover:border-primary font-body text-body-sm text-left transition-colors cursor-pointer';
         btn.textContent = question;
         btn.addEventListener('click', () => {
           messages.push({ role: 'user', text: question });
@@ -219,8 +219,8 @@ const { aiSandbox } = siteConfig;
         const active = i === idx;
         btn.setAttribute('aria-pressed', String(active));
         btn.className = active
-          ? 'px-3 py-1.5 rounded bg-primary text-on-primary font-label text-label-sm transition-colors duration-150 ease-out cursor-pointer'
-          : 'px-3 py-1.5 rounded bg-obsidian text-dark-muted border border-dark-border hover:text-on-obsidian font-label text-label-sm transition-colors duration-150 ease-out cursor-pointer';
+          ? 'flex-1 sm:flex-none min-h-[40px] px-3 py-2 rounded bg-primary text-on-primary font-label text-label-sm text-center whitespace-nowrap transition-colors duration-150 ease-out cursor-pointer'
+          : 'flex-1 sm:flex-none min-h-[40px] px-3 py-2 rounded bg-obsidian text-dark-muted border border-dark-border hover:text-on-obsidian font-label text-label-sm text-center whitespace-nowrap transition-colors duration-150 ease-out cursor-pointer';
       });
 
       renderChat();

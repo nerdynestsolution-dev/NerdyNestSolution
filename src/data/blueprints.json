@@ -1,9 +1,9 @@
 [
   {
-    "id": "neighborhood-bar-kitchen",
+    "id": "neighborhood-bar",
     "number": "1",
-    "shortTitle": "1. Neighborhood Bar & Kitchen",
-    "title": "Neighborhood Bar & Kitchen Blueprint",
+    "shortTitle": "1. Neighborhood Bar & Grill",
+    "title": "Neighborhood Bar & Grill Blueprint",
     "category": "Hospitality",
     "speedScore": "99/100 Mobile Speed",
     "lcp": "0.34s LCP",
@@ -28,7 +28,7 @@
     ]
   },
   {
-    "id": "sports-bar-watch-venue",
+    "id": "sports-bar",
     "number": "2",
     "shortTitle": "2. Sports Bar & Watch Venue",
     "title": "Sports Bar & Watch Venue Blueprint",
@@ -36,7 +36,7 @@
     "speedScore": "99/100 Mobile Speed",
     "lcp": "0.36s LCP",
     "previewUrl": "https://blueprint-sports-bar.pages.dev/",
-    "demoBrand": "Midtown Taproom & Watch House",
+    "demoBrand": "Cornerstone Taproom & Watch House",
     "demoTagline": "Wall-to-wall HD screens, draft pours & watch party HQ • St. Louis, MO",
     "ctaLabel": "Book Party Table",
     "heroTag": "LIVE GAME-DAY WATCH HQ",
@@ -57,13 +57,13 @@
   {
     "id": "local-dive-bar",
     "number": "3",
-    "shortTitle": "3. Local Dive Bar",
-    "title": "Local Dive Bar Blueprint",
+    "shortTitle": "3. Local Dive Bar & Kitchen",
+    "title": "Local Dive Bar & Kitchen Blueprint",
     "category": "Local Commerce",
     "speedScore": "100/100 Mobile Speed",
     "lcp": "0.31s LCP",
     "previewUrl": "https://blueprint-local-dive-bar.pages.dev/",
-    "demoBrand": "Southside Corner Pub",
+    "demoBrand": "Cornerstone Dive Bar & Kitchen",
     "demoTagline": "Neighborhood staple & direct commercial/residential fulfillment • St. Louis, MO",
     "ctaLabel": "Call Now",
     "heroTag": "DIRECT LOCAL FULFILLMENT",
@@ -82,10 +82,10 @@
     ]
   },
   {
-    "id": "tavern-event-room",
+    "id": "classic-tavern",
     "number": "4",
-    "shortTitle": "4. Tavern & Event Room",
-    "title": "Tavern & Event Room Blueprint",
+    "shortTitle": "4. Classic Tavern & Party Room",
+    "title": "Classic Tavern & Party Room Blueprint",
     "category": "Events & Dining",
     "speedScore": "99/100 Mobile Speed",
     "lcp": "0.37s LCP",
@@ -109,7 +109,7 @@
     ]
   },
   {
-    "id": "artisan-bakery-carryout",
+    "id": "artisan-bakery",
     "number": "5",
     "shortTitle": "5. Artisan Bakery & Carryout",
     "title": "Artisan Bakery & Carryout Blueprint",
@@ -136,10 +136,10 @@
     ]
   },
   {
-    "id": "engineering-b2b-consulting",
+    "id": "mechanical-engineering",
     "number": "6",
-    "shortTitle": "6. Engineering & B2B Consulting",
-    "title": "Engineering & B2B Consulting Blueprint",
+    "shortTitle": "6. Mechanical Engineering & B2B",
+    "title": "Mechanical Engineering & B2B Blueprint",
     "category": "B2B Services",
     "speedScore": "100/100 Mobile Speed",
     "lcp": "0.28s LCP",

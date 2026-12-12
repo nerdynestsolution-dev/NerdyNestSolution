@@ -5,10 +5,10 @@ const { brand, navigation } = siteConfig;
 ---
 
 <header class="sticky top-0 z-50 bg-obsidian/92 backdrop-blur-md border-b border-dark-border">
-  <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between gap-6">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3 sm:gap-6">
     <a
       href="#top"
-      class="flex items-center gap-3 shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded"
+      class="flex items-center gap-2.5 sm:gap-3 min-w-0 shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded"
     >
       <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
         <rect width="32" height="32" rx="8" fill="#14203B" stroke="#283A61" stroke-width="1"></rect>
@@ -22,7 +22,7 @@ const { brand, navigation } = siteConfig;
       <span class="font-headline text-title-md text-on-obsidian tracking-tight">{brand.name}</span>
     </a>
 
-    <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-8">
+    <nav aria-label="Primary navigation" class="hidden md:flex items-center md:gap-5 lg:gap-8">
       {navigation.links.map((link) => (
         <a
           href={link.href}
@@ -33,12 +33,12 @@ const { brand, navigation } = siteConfig;
       ))}
     </nav>
 
-    <div class="flex items-center gap-3 shrink-0">
+    <div class="flex items-center gap-2 sm:gap-3 shrink-0">
       <a
         href={navigation.cta.href}
-        class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-primary text-on-primary hover:bg-primary-hover transition-colors duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-obsidian"
+        class="inline-flex items-center justify-center gap-2 px-3 py-2 sm:px-4 sm:py-2.5 rounded bg-primary text-on-primary hover:bg-primary-hover transition-colors duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-obsidian"
       >
-        <span class="font-label text-label-lg whitespace-nowrap">{navigation.cta.label}</span>
+        <span class="font-label text-label-sm sm:text-label-lg whitespace-nowrap">{navigation.cta.label}</span>
       </a>
 
       <button
@@ -47,7 +47,7 @@ const { brand, navigation } = siteConfig;
         aria-expanded="false"
         aria-controls="mobile-nav-drawer"
         aria-label="Toggle navigation menu"
-        class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded bg-slate-dark border border-dark-border text-on-obsidian hover:border-primary transition-colors"
+        class="md:hidden inline-flex items-center justify-center w-11 h-11 rounded bg-slate-dark border border-dark-border text-on-obsidian hover:border-primary transition-colors"
       >
         <svg id="mobile-menu-icon-open" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <line x1="4" y1="6" x2="20" y2="6"></line>
@@ -63,13 +63,13 @@ const { brand, navigation } = siteConfig;
   </div>
 
   <!-- Mobile Drawer -->
-  <div id="mobile-nav-drawer" class="hidden md:hidden bg-slate-dark border-t border-dark-border px-6 py-4">
-    <nav aria-label="Mobile navigation" class="flex flex-col gap-3">
+  <div id="mobile-nav-drawer" class="hidden md:hidden bg-slate-dark border-t border-dark-border px-4 sm:px-6 py-4">
+    <nav aria-label="Mobile navigation" class="flex flex-col gap-2">
       {navigation.links.map((link) => (
         <a
           href={link.href}
           data-mobile-nav-link
-          class="font-label text-label-lg text-dark-muted hover:text-amber-bright py-2 border-b border-dark-border/60 transition-colors"
+          class="font-label text-label-lg text-dark-muted hover:text-amber-bright py-3 border-b border-dark-border/60 transition-colors"
         >
           {link.label}
         </a>
@@ -77,7 +77,7 @@ const { brand, navigation } = siteConfig;
       <a
         href={navigation.cta.href}
         data-mobile-nav-link
-        class="mt-1 inline-flex items-center justify-center px-4 py-2.5 rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg"
+        class="mt-2 inline-flex items-center justify-center min-h-[44px] px-4 py-2.5 rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg"
       >
         {navigation.cta.label}
       </a>

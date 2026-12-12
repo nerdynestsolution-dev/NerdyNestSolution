@@ -4,8 +4,8 @@ import blueprints from '../data/blueprints.json';
 const initial = blueprints[0];
 ---
 
-<section id="blueprints" class="bg-section-sky text-on-light-canvas py-16 md:py-20 border-b border-[#CFDEF5]">
-  <div class="max-w-7xl mx-auto px-6 flex flex-col gap-10">
+<section id="blueprints" class="bg-section-sky text-on-light-canvas py-12 sm:py-16 md:py-20 border-b border-[#CFDEF5]">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col gap-8 sm:gap-10">
     <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
       <div class="flex flex-col gap-2 max-w-2xl">
         <span class="font-mono text-mono-badge text-primary uppercase">Industry Templates</span>
@@ -18,12 +18,12 @@ const initial = blueprints[0];
       </div>
 
       <!-- Device View Toggle -->
-      <div class="inline-flex self-start gap-1 p-1 rounded bg-slate-dark border border-dark-border" role="group" aria-label="Preview device toggle">
+      <div class="w-full sm:w-auto grid grid-cols-2 sm:inline-flex self-start gap-1 p-1 rounded bg-slate-dark border border-dark-border" role="group" aria-label="Preview device toggle">
         <button
           type="button"
           id="btn-device-desktop"
           aria-pressed="true"
-          class="inline-flex items-center gap-2 px-3.5 py-2 rounded-sm bg-primary text-on-primary transition-colors duration-150 ease-out cursor-pointer"
+          class="inline-flex items-center justify-center gap-2 min-h-[44px] px-3.5 py-2 rounded-sm bg-primary text-on-primary transition-colors duration-150 ease-out cursor-pointer"
         >
           <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
@@ -36,7 +36,7 @@ const initial = blueprints[0];
           type="button"
           id="btn-device-mobile"
           aria-pressed="false"
-          class="inline-flex items-center gap-2 px-3.5 py-2 rounded-sm text-dark-muted hover:text-on-slate-dark transition-colors duration-150 ease-out cursor-pointer"
+          class="inline-flex items-center justify-center gap-2 min-h-[44px] px-3.5 py-2 rounded-sm text-dark-muted hover:text-on-slate-dark transition-colors duration-150 ease-out cursor-pointer"
         >
           <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
@@ -72,7 +72,7 @@ const initial = blueprints[0];
       <!-- Interactive Device Frame + Details -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
         <!-- Preview Stage -->
-        <div class="lg:col-span-8 bg-obsidian border border-dark-border rounded-lg p-4 md:p-6 flex flex-col justify-center items-center min-h-[420px]">
+        <div class="lg:col-span-8 bg-obsidian border border-dark-border rounded-lg p-3 sm:p-4 md:p-6 flex flex-col justify-center items-center min-h-[320px] md:min-h-[420px]">
           <div id="blueprint-frame" class="w-full bg-light-surface border border-dark-border rounded-md overflow-hidden transition-all duration-200 ease-out">
             <!-- Mobile Notch Bar (hidden in Desktop View) -->
             <div id="bp-mobile-notch" class="hidden bg-obsidian px-4 py-1.5 items-center justify-between border-b border-dark-border">
@@ -82,7 +82,7 @@ const initial = blueprints[0];
             </div>
 
             <!-- Browser Chrome Bar -->
-            <div class="bg-slate-dark px-4 py-2.5 flex items-center justify-between gap-3 border-b border-dark-border">
+            <div class="bg-slate-dark px-3 sm:px-4 py-2.5 flex items-center justify-between gap-2 sm:gap-3 border-b border-dark-border">
               <div class="flex items-center gap-1.5 shrink-0" aria-hidden="true">
                 <span class="w-2.5 h-2.5 rounded-full bg-error"></span>
                 <span class="w-2.5 h-2.5 rounded-full bg-primary"></span>
@@ -93,7 +93,7 @@ const initial = blueprints[0];
                 href={initial.previewUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="px-3 py-1 rounded bg-obsidian text-dark-muted hover:text-on-obsidian font-mono text-mono-badge truncate max-w-full transition-colors"
+                class="min-w-0 flex-1 text-center px-2.5 sm:px-3 py-1 rounded bg-obsidian text-dark-muted hover:text-on-obsidian font-mono text-mono-badge truncate transition-colors"
                 title="Open live blueprint preview in new tab"
               >
                 {initial.previewUrl}
@@ -104,7 +104,7 @@ const initial = blueprints[0];
             </div>
 
             <!-- Simulated Live Site Content -->
-            <div class="p-6 md:p-8 bg-light-surface text-on-light-surface flex flex-col gap-6">
+            <div class="p-4 sm:p-6 md:p-8 bg-light-surface text-on-light-surface flex flex-col gap-5 sm:gap-6">
               <div class="flex flex-wrap items-center justify-between gap-4 border-b border-light-border pb-4">
                 <div class="flex flex-col">
                   <span id="bp-brand" class="font-headline text-title-lg text-on-light-surface">{initial.demoBrand}</span>
@@ -362,8 +362,8 @@ const initial = blueprints[0];
       btnDesktop.setAttribute('aria-pressed', String(!isMobile));
       btnMobile.setAttribute('aria-pressed', String(isMobile));
 
-      const activeCls = 'inline-flex items-center gap-2 px-3.5 py-2 rounded-sm bg-primary text-on-primary transition-colors duration-150 ease-out cursor-pointer';
-      const idleCls = 'inline-flex items-center gap-2 px-3.5 py-2 rounded-sm text-dark-muted hover:text-on-slate-dark transition-colors duration-150 ease-out cursor-pointer';
+      const activeCls = 'inline-flex items-center justify-center gap-2 min-h-[44px] px-3.5 py-2 rounded-sm bg-primary text-on-primary transition-colors duration-150 ease-out cursor-pointer';
+      const idleCls = 'inline-flex items-center justify-center gap-2 min-h-[44px] px-3.5 py-2 rounded-sm text-dark-muted hover:text-on-slate-dark transition-colors duration-150 ease-out cursor-pointer';
 
       btnDesktop.className = isMobile ? idleCls : activeCls;
       btnMobile.className = isMobile ? activeCls : idleCls;

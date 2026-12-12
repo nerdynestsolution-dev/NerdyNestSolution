@@ -4,8 +4,8 @@ import siteConfig from '../data/siteConfig.json';
 const { comparison } = siteConfig;
 ---
 
-<section id="why-us" class="bg-section-mint text-on-light-canvas py-16 md:py-20 border-b border-[#C7E7DC]">
-  <div class="max-w-7xl mx-auto px-6 flex flex-col gap-10">
+<section id="why-us" class="bg-section-mint text-on-light-canvas py-12 sm:py-16 md:py-20 border-b border-[#C7E7DC]">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col gap-8 sm:gap-10">
     <div class="flex flex-col gap-2 max-w-2xl">
       <span class="font-mono text-mono-badge text-emerald-text uppercase">{comparison.eyebrow}</span>
       <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-light-canvas text-balance">
@@ -16,14 +16,52 @@ const { comparison } = siteConfig;
       </p>
     </div>
 
-    <div class="overflow-x-auto rounded-lg border border-[#BFE0D4] bg-light-surface shadow-sm">
-      <table class="w-full min-w-[680px] text-left border-collapse">
+    <!-- Mobile Stacked Cards (zero horizontal overflow on phones) -->
+    <div class="flex flex-col gap-4 md:hidden">
+      {comparison.rows.map((row) => (
+        <article class="rounded-lg border border-[#BFE0D4] bg-light-surface shadow-sm overflow-hidden">
+          <div class="px-4 py-3 bg-light-canvas border-b border-light-border flex items-center justify-between gap-2">
+            <h3 class="font-headline text-title-md text-on-light-surface">{row.capability}</h3>
+            <span class="px-2 py-0.5 rounded-full bg-amber-container text-on-amber-container font-mono text-[11px] font-bold uppercase shrink-0">
+              Best Fit
+            </span>
+          </div>
+          <div class="p-4 flex flex-col gap-3">
+            <div class="p-3 rounded-md bg-primary/8 border border-primary/25 flex flex-col gap-1">
+              <span class="font-mono text-[11px] font-bold uppercase text-primary">Nerdy Nest Solution</span>
+              <span
+                class:list={[
+                  'font-label text-label-lg tabular-nums',
+                  row.highlight === 'emerald' ? 'text-emerald-text font-mono' : 'text-on-light-surface',
+                ]}
+              >
+                {row.nerdyNest}
+              </span>
+            </div>
+            <div class="grid grid-cols-2 gap-3 text-body-sm">
+              <div class="flex flex-col gap-0.5">
+                <span class="font-label text-label-sm text-light-muted">DIY Builders</span>
+                <span class="text-on-light-surface/80">{row.diy}</span>
+              </div>
+              <div class="flex flex-col gap-0.5">
+                <span class="font-label text-label-sm text-light-muted">Traditional Agency</span>
+                <span class="text-on-light-surface/80">{row.agency}</span>
+              </div>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <!-- Tablet & Desktop Comparison Table -->
+    <div class="hidden md:block overflow-x-auto rounded-lg border border-[#BFE0D4] bg-light-surface shadow-sm">
+      <table class="w-full text-left border-collapse">
         <thead>
           <tr class="border-b border-light-border bg-light-canvas">
-            <th class="p-5 font-headline text-title-md text-on-light-surface">{comparison.columns[0]}</th>
-            <th class="p-5 font-headline text-title-md text-light-muted">{comparison.columns[1]}</th>
-            <th class="p-5 font-headline text-title-md text-light-muted">{comparison.columns[2]}</th>
-            <th class="p-5 font-headline text-title-md text-on-primary bg-primary">
+            <th class="p-4 lg:p-5 font-headline text-title-md text-on-light-surface">{comparison.columns[0]}</th>
+            <th class="p-4 lg:p-5 font-headline text-title-md text-light-muted">{comparison.columns[1]}</th>
+            <th class="p-4 lg:p-5 font-headline text-title-md text-light-muted">{comparison.columns[2]}</th>
+            <th class="p-4 lg:p-5 font-headline text-title-md text-on-primary bg-primary">
               <div class="flex flex-wrap items-center gap-2">
                 <span>{comparison.columns[3]}</span>
                 <span class="px-2 py-0.5 rounded-full bg-amber-bright text-obsidian font-mono text-[11px] font-bold uppercase tracking-wide">
@@ -36,12 +74,12 @@ const { comparison } = siteConfig;
         <tbody class="divide-y divide-light-border font-body text-body-md">
           {comparison.rows.map((row) => (
             <tr>
-              <td class="p-5 font-label text-label-lg text-on-light-surface">{row.capability}</td>
-              <td class="p-5 text-light-muted">{row.diy}</td>
-              <td class="p-5 text-light-muted">{row.agency}</td>
+              <td class="p-4 lg:p-5 font-label text-label-lg text-on-light-surface">{row.capability}</td>
+              <td class="p-4 lg:p-5 text-light-muted">{row.diy}</td>
+              <td class="p-4 lg:p-5 text-light-muted">{row.agency}</td>
               <td
                 class:list={[
-                  'p-5 bg-primary-container/25 font-label text-label-lg tabular-nums',
+                  'p-4 lg:p-5 bg-primary-container/25 font-label text-label-lg tabular-nums',
                   row.highlight === 'emerald' ? 'text-emerald-text font-mono' : 'text-on-light-surface',
                 ]}
               >

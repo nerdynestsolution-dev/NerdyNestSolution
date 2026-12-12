@@ -26,8 +26,8 @@ const cardTheme = (id: string) => {
 };
 ---
 
-<section id="services" class="bg-section-amber text-on-light-surface py-16 md:py-20 border-b border-[#EFE0C6]">
-  <div class="max-w-7xl mx-auto px-6 flex flex-col gap-12">
+<section id="services" class="bg-section-amber text-on-light-surface py-12 sm:py-16 md:py-20 border-b border-[#EFE0C6]">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col gap-10 sm:gap-12">
     <div class="flex flex-col gap-2 max-w-2xl">
       <span class="font-mono text-mono-badge text-amber-accent uppercase">{services.eyebrow}</span>
       <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-light-surface text-balance">
@@ -38,11 +38,12 @@ const cardTheme = (id: string) => {
       </p>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
-      {services.items.map((service) => {
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
+      {services.items.map((service, idx) => {
         const theme = cardTheme(service.id);
+        const spanClass = idx === 2 ? 'sm:col-span-2 lg:col-span-1' : '';
         return (
-          <article class={`h-full bg-light-surface text-on-light-surface border border-[#E8DAC2] ${theme.border} rounded-lg p-6 shadow-sm flex flex-col justify-between gap-6`}>
+          <article class={`h-full bg-light-surface text-on-light-surface border border-[#E8DAC2] ${theme.border} ${spanClass} rounded-lg p-5 sm:p-6 shadow-sm flex flex-col justify-between gap-6`}>
             <div class="flex flex-col gap-4">
               <div class="flex items-center justify-between gap-3">
                 <div class={`w-11 h-11 rounded ${theme.iconBox} flex items-center justify-center shrink-0`}>

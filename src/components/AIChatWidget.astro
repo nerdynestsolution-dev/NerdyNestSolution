@@ -8,25 +8,28 @@ const starterChips = [
 ];
 ---
 
-<div id="nn-chat-root" class="fixed bottom-5 right-5 z-50 flex flex-col items-end gap-3">
-  <!-- Chat Drawer -->
+<div
+  id="nn-chat-root"
+  class="fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-50 flex flex-col items-end gap-3"
+>
+  <!-- Chat Drawer (full-width bottom sheet on mobile, compact card on tablet/desktop) -->
   <section
     id="nn-chat-drawer"
     role="dialog"
     aria-label="Nerdy Nest AI Assistant"
     aria-hidden="true"
-    class="hidden w-[calc(100vw-2.5rem)] max-w-sm rounded-xl bg-[#0B0F19] text-on-obsidian border border-[#283A61] shadow-2xl overflow-hidden flex-col"
+    class="hidden fixed inset-x-3 bottom-3 sm:static sm:inset-auto w-auto sm:w-[390px] md:w-[410px] max-h-[82dvh] sm:max-h-[min(78dvh,600px)] rounded-xl bg-[#0B0F19] text-on-obsidian border border-[#283A61] shadow-2xl overflow-hidden flex-col"
   >
     <!-- Header -->
-    <div class="bg-[#111827] px-4 py-3.5 border-b border-[#283A61] flex items-center justify-between gap-3">
+    <div class="bg-[#111827] px-4 py-3 border-b border-[#283A61] flex items-center justify-between gap-3 shrink-0">
       <div class="flex items-center gap-2.5 min-w-0">
         <span class="w-2.5 h-2.5 rounded-full bg-[#10B981] shrink-0" aria-hidden="true"></span>
         <div class="flex flex-col min-w-0">
           <span class="font-headline text-title-md text-on-obsidian leading-tight truncate">
             Nerdy Nest AI
           </span>
-          <span id="nn-chat-remaining" class="font-mono text-[11px] text-[#10B981] tabular-nums">
-            15 messages remaining today
+          <span class="font-mono text-[11px] text-[#10B981] truncate">
+            Online • Instant Answers
           </span>
         </div>
       </div>
@@ -35,7 +38,7 @@ const starterChips = [
         type="button"
         id="nn-chat-close"
         aria-label="Close AI chat"
-        class="inline-flex items-center justify-center w-8 h-8 rounded bg-[#0B0F19] border border-[#283A61] text-dark-muted hover:text-on-obsidian hover:border-[#4F46E5] transition-colors cursor-pointer"
+        class="inline-flex items-center justify-center w-10 h-10 rounded bg-[#0B0F19] border border-[#283A61] text-dark-muted hover:text-on-obsidian hover:border-[#4F46E5] transition-colors cursor-pointer shrink-0"
       >
         <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <line x1="18" y1="6" x2="6" y2="18"></line>
@@ -48,7 +51,7 @@ const starterChips = [
     <div
       id="nn-chat-messages"
       aria-live="polite"
-      class="p-4 h-72 overflow-y-auto flex flex-col gap-3 bg-[#0B0F19]"
+      class="p-3.5 sm:p-4 flex-1 min-h-[200px] sm:min-h-[240px] overflow-y-auto overscroll-contain flex flex-col gap-3 bg-[#0B0F19]"
     >
       <div class="flex items-start gap-2.5 max-w-[92%]">
         <span class="px-2 py-0.5 rounded bg-[#D1FAE5] text-[#064E3B] font-mono text-[11px] font-bold shrink-0 mt-0.5">
@@ -60,13 +63,13 @@ const starterChips = [
       </div>
     </div>
 
-    <!-- Starter Chips -->
-    <div id="nn-chat-chips" class="px-4 py-2.5 bg-[#111827]/70 border-t border-[#283A61] flex flex-wrap gap-1.5">
+    <!-- Starter Chips (hidden after first sent message to maximize mobile chat space) -->
+    <div id="nn-chat-chips" class="px-3.5 sm:px-4 py-2.5 bg-[#111827]/70 border-t border-[#283A61] flex flex-wrap gap-1.5 shrink-0">
       {starterChips.map((chip) => (
         <button
           type="button"
           data-nn-starter-chip={chip}
-          class="px-2.5 py-1 rounded bg-[#0B0F19] border border-[#283A61] text-dark-muted hover:text-on-obsidian hover:border-[#4F46E5] font-body text-[12px] text-left transition-colors cursor-pointer"
+          class="min-h-[36px] sm:min-h-[34px] px-2.5 py-1.5 rounded bg-[#0B0F19] border border-[#283A61] text-dark-muted hover:text-on-obsidian hover:border-[#4F46E5] font-body text-[12px] text-left transition-colors cursor-pointer"
         >
           {chip}
         </button>
@@ -74,7 +77,7 @@ const starterChips = [
     </div>
 
     <!-- Input Form -->
-    <form id="nn-chat-form" class="p-3.5 bg-[#111827] border-t border-[#283A61] flex flex-col gap-2">
+    <form id="nn-chat-form" class="p-3 sm:p-3.5 bg-[#111827] border-t border-[#283A61] flex flex-col gap-2 shrink-0">
       <!-- Honeypot field (hidden from real users) -->
       <div class="hidden" aria-hidden="true">
         <label for="nn-honeypot">Website URL</label>
@@ -88,7 +91,7 @@ const starterChips = [
         />
       </div>
 
-      <!-- Invisible / Interaction-Only Turnstile Container -->
+      <!-- Invisible Turnstile Container -->
       <div id="nn-turnstile-container" data-sitekey={turnstileSiteKey} class="min-h-0"></div>
 
       <div class="flex items-center gap-2">
@@ -98,13 +101,13 @@ const starterChips = [
           type="text"
           maxlength="400"
           placeholder="Ask about websites, SEO, or AI..."
-          class="flex-1 min-w-0 px-3 py-2.5 rounded bg-[#0B0F19] text-on-obsidian border border-[#283A61] placeholder:text-dark-muted focus:border-[#4F46E5] focus:ring-2 focus:ring-[#4F46E5]/30 focus:outline-none text-body-sm"
+          class="flex-1 min-w-0 min-h-[44px] px-3 py-2.5 rounded bg-[#0B0F19] text-on-obsidian border border-[#283A61] placeholder:text-dark-muted focus:border-[#4F46E5] focus:ring-2 focus:ring-[#4F46E5]/30 focus:outline-none text-[16px] sm:text-body-sm"
         />
         <button
           type="submit"
           id="nn-chat-send"
           aria-label="Send message"
-          class="inline-flex items-center justify-center w-10 h-10 rounded bg-[#4F46E5] text-white hover:bg-[#4338CA] disabled:opacity-50 disabled:cursor-not-allowed transition-colors shrink-0 cursor-pointer"
+          class="inline-flex items-center justify-center w-11 h-11 rounded bg-[#4F46E5] text-white hover:bg-[#4338CA] disabled:opacity-50 disabled:cursor-not-allowed transition-colors shrink-0 cursor-pointer"
         >
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <line x1="22" y1="2" x2="11" y2="13"></line>
@@ -115,7 +118,7 @@ const starterChips = [
 
       <div class="flex items-center justify-between text-[11px] font-mono text-dark-muted">
         <span id="nn-char-counter" class="tabular-nums">0/400</span>
-        <a href="#audit" id="nn-chat-audit-link" class="text-[#10B981] hover:underline">
+        <a href="#audit" id="nn-chat-audit-link" class="text-[#10B981] hover:underline py-0.5">
           Need a video audit? →
         </a>
       </div>
@@ -128,7 +131,7 @@ const starterChips = [
     id="nn-chat-launcher"
     aria-expanded="false"
     aria-controls="nn-chat-drawer"
-    class="inline-flex items-center gap-2.5 px-4 py-3 rounded-full bg-[#4F46E5] text-white hover:bg-[#4338CA] border border-white/15 shadow-xl shadow-[#4F46E5]/30 transition-all duration-150 ease-out cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4F46E5] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B0F19]"
+    class="inline-flex items-center gap-2.5 min-h-[48px] px-4 py-3 rounded-full bg-[#4F46E5] text-white hover:bg-[#4338CA] border border-white/15 shadow-xl shadow-[#4F46E5]/30 transition-all duration-150 ease-out cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4F46E5] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B0F19]"
   >
     <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
@@ -144,7 +147,6 @@ const starterChips = [
       options: {
         sitekey: string;
         action?: string;
-        appearance?: 'always' | 'execute' | 'interaction-only';
         theme?: 'light' | 'dark' | 'auto';
         callback?: (token: string) => void;
         'expired-callback'?: () => void;
@@ -166,49 +168,15 @@ const starterChips = [
   const drawer = document.getElementById('nn-chat-drawer') as HTMLElement | null;
   const closeBtn = document.getElementById('nn-chat-close') as HTMLButtonElement | null;
   const messagesEl = document.getElementById('nn-chat-messages') as HTMLElement | null;
+  const chipsEl = document.getElementById('nn-chat-chips') as HTMLElement | null;
   const form = document.getElementById('nn-chat-form') as HTMLFormElement | null;
   const input = document.getElementById('nn-chat-input') as HTMLInputElement | null;
   const sendBtn = document.getElementById('nn-chat-send') as HTMLButtonElement | null;
   const charCounter = document.getElementById('nn-char-counter') as HTMLElement | null;
-  const remainingEl = document.getElementById('nn-chat-remaining') as HTMLElement | null;
   const honeypot = document.getElementById('nn-honeypot') as HTMLInputElement | null;
   const turnstileContainer = document.getElementById('nn-turnstile-container') as HTMLElement | null;
   const auditLink = document.getElementById('nn-chat-audit-link') as HTMLAnchorElement | null;
   const starterButtons = document.querySelectorAll<HTMLButtonElement>('[data-nn-starter-chip]');
-
-  const DAILY_CAP = 15;
-  const STORAGE_KEY = 'nn_chat_quota_v1';
-
-  const getTodayKey = () => new Date().toISOString().slice(0, 10);
-
-  const loadRemaining = (): number => {
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (!raw) return DAILY_CAP;
-      const parsed = JSON.parse(raw) as { day?: string; remaining?: number };
-      if (parsed.day === getTodayKey() && typeof parsed.remaining === 'number') {
-        return Math.max(0, Math.min(DAILY_CAP, parsed.remaining));
-      }
-    } catch {
-      // Ignore storage errors
-    }
-    return DAILY_CAP;
-  };
-
-  const saveRemaining = (count: number) => {
-    const clamped = Math.max(0, Math.min(DAILY_CAP, count));
-    if (remainingEl) {
-      remainingEl.textContent = `${clamped} message${clamped === 1 ? '' : 's'} remaining today`;
-    }
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify({ day: getTodayKey(), remaining: clamped }));
-    } catch {
-      // Ignore storage errors
-    }
-  };
-
-  let remainingToday = loadRemaining();
-  saveRemaining(remainingToday);
 
   const history: HistoryTurn[] = [];
   let isSending = false;
@@ -278,6 +246,9 @@ const starterChips = [
     drawer.classList.toggle('flex', open);
     drawer.setAttribute('aria-hidden', String(!open));
     launcher.setAttribute('aria-expanded', String(open));
+    // Hide launcher on mobile while drawer is open so it doesn't crowd the bottom sheet
+    launcher.classList.toggle('hidden', open);
+    launcher.classList.toggle('sm:inline-flex', open);
     if (open) {
       lazyLoadTurnstile();
       input?.focus();
@@ -360,6 +331,7 @@ const starterChips = [
 
     isSending = true;
     if (sendBtn) sendBtn.disabled = true;
+    chipsEl?.classList.add('hidden');
     if (input) {
       input.value = '';
       updateCounter();
@@ -392,15 +364,9 @@ const starterChips = [
         reply?: string;
         error?: string;
         code?: string;
-        remainingToday?: number;
       } | null;
 
       typingNode?.remove();
-
-      if (typeof data?.remainingToday === 'number') {
-        remainingToday = data.remainingToday;
-        saveRemaining(remainingToday);
-      }
 
       if (res.status === 429) {
         appendMessage(
@@ -453,6 +419,12 @@ const starterChips = [
   closeBtn?.addEventListener('click', () => setDrawerOpen(false));
   auditLink?.addEventListener('click', () => setDrawerOpen(false));
   input?.addEventListener('input', updateCounter);
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && drawer && !drawer.classList.contains('hidden')) {
+      setDrawerOpen(false);
+    }
+  });
 
   starterButtons.forEach((btn) => {
     btn.addEventListener('click', () => {

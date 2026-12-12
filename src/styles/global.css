@@ -150,14 +150,38 @@
     font-family: var(--font-body);
     background-color: var(--color-light-canvas);
     color: var(--color-on-light-canvas);
+    overflow-x: clip;
   }
 
   input[type="range"] {
-    accent-color: #4F46E5;
+    accent-color: #434EE6;
+    touch-action: pan-y;
+  }
+
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 22px;
+    height: 22px;
+    border-radius: 9999px;
+    background: #434EE6;
+    border: 2px solid #FFFFFF;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+    cursor: pointer;
+  }
+
+  input[type="range"]::-moz-range-thumb {
+    width: 22px;
+    height: 22px;
+    border-radius: 9999px;
+    background: #434EE6;
+    border: 2px solid #FFFFFF;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+    cursor: pointer;
   }
 
   input[type="range"]:focus-visible {
-    outline: 2px solid #4F46E5;
+    outline: 2px solid #434EE6;
     outline-offset: 4px;
   }
 }

@@ -3,12 +3,12 @@ import RoiCalculator from './RoiCalculator.astro';
 import AiReceptionistSandbox from './AiReceptionistSandbox.astro';
 ---
 
-<section id="demo" class="relative overflow-hidden bg-obsidian text-on-obsidian py-16 md:py-20 border-b border-dark-border">
+<section id="demo" class="relative overflow-hidden bg-obsidian text-on-obsidian py-12 sm:py-16 md:py-20 border-b border-dark-border">
   <!-- Subtle Arch Twilight Ambient Glows -->
   <div aria-hidden="true" class="pointer-events-none absolute -top-24 -left-24 w-96 h-96 rounded-full bg-primary/14 blur-3xl"></div>
   <div aria-hidden="true" class="pointer-events-none absolute -bottom-24 -right-24 w-96 h-96 rounded-full bg-amber-bright/10 blur-3xl"></div>
 
-  <div class="relative z-10 max-w-7xl mx-auto px-6 flex flex-col gap-10">
+  <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 flex flex-col gap-8 sm:gap-10">
     <div class="flex flex-col gap-2 max-w-2xl">
       <span class="font-mono text-mono-badge text-amber-bright uppercase">Interactive ROI &amp; AI Sandbox</span>
       <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-obsidian text-balance">
@@ -19,7 +19,7 @@ import AiReceptionistSandbox from './AiReceptionistSandbox.astro';
       </p>
     </div>
 
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8 items-stretch">
       <RoiCalculator />
       <AiReceptionistSandbox />
     </div>
